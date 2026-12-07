@@ -42,3 +42,105 @@ for (const link of document.querySelectorAll("[data-close-dialog]")) {
     destination.scrollIntoView();
   });
 }
+
+function enableScrollReveals() {
+  const panels = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (!panels.length || !("IntersectionObserver" in window)) return;
+
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) finish(entry.target, "shown");
+    }
+  }, { rootMargin: "0px 0px -4% 0px" });
+
+  function finish(panel, state) {
+    observer.unobserve(panel);
+    panel.dataset.revealState = state;
+  }
+
+  function showDestination(target) {
+    if (!target) return;
+    for (const panel of panels) {
+      if (panel.dataset.revealState !== "visible" && (panel.contains(target) || target.contains(panel))) {
+        finish(panel, "visible");
+      }
+    }
+  }
+
+  function showHash() {
+    showDestination(document.getElementById(window.location.hash.slice(1)));
+  }
+
+  function showViewport() {
+    const edge = document.documentElement.clientHeight;
+    for (const panel of panels) {
+      if (preference.matches || panel.getBoundingClientRect().top < edge) {
+        finish(panel, "visible");
+      } else if (!panel.dataset.revealState) {
+        panel.dataset.revealState = "waiting";
+        observer.observe(panel);
+      }
+    }
+  }
+
+  showViewport();
+  showHash();
+  document.addEventListener("focusin", event => showDestination(event.target));
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (link) showDestination(document.getElementById(link.hash.slice(1)));
+  }, true);
+  window.addEventListener("hashchange", showHash);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) showViewport();
+  });
+  preference.addEventListener("change", showViewport);
+}
+
+enableScrollReveals();
+
+function drawLoadRule() {
+  const host = document.querySelector("[data-load-rule]");
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  if (!host || !motion.matches) return;
+
+  const started = performance.now();
+  const pictures = [...document.querySelectorAll("[data-load-image]")];
+  const resources = pictures.map(async picture => {
+    try {
+      await picture.decode();
+    } catch {
+      return;
+    }
+    if (performance.now() - started > 850 && motion.matches && picture.isConnected && picture.animate) {
+      picture.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });
+    }
+  });
+  if (document.fonts) resources.push(document.fonts.ready);
+  if (!resources.length) return;
+
+  const rule = document.createElement("span");
+  rule.className = "loading-rule";
+  rule.setAttribute("aria-hidden", "true");
+  host.append(rule);
+  let ready = 0;
+  let painted = false;
+  function updateRule() {
+    if (!painted) return;
+    rule.style.transform = "scaleX(" + (.055 + .945 * ready / resources.length) + ")";
+    if (ready === resources.length) rule.classList.add("loaded");
+  }
+  function advance() {
+    ready++;
+    updateRule();
+  }
+  for (const resource of resources) resource.then(advance, advance);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    painted = true;
+    updateRule();
+  }));
+  rule.addEventListener("animationend", () => rule.remove(), { once: true });
+}
+
+drawLoadRule();

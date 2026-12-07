@@ -1,5 +1,5 @@
 /* Shared type, keyboard navigation and native dialogs for both design proposals. */
-@import url("tokens.css?v=3");
+@import url("tokens.css?v=4");
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); overflow-x: clip; }
@@ -11,6 +11,24 @@ button { font: inherit; color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
+[data-load-rule] { position: relative; }
+.loading-rule { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .loading-rule {
+    position: absolute;
+    z-index: 4;
+    display: block;
+    inset: auto 0 -1px;
+    height: 1px;
+    pointer-events: none;
+    background: currentColor;
+    transform: scaleX(.055);
+    transform-origin: left center;
+    transition: transform .52s cubic-bezier(.22,.7,.2,1);
+  }
+  .loading-rule.loaded { animation: rule-rest .42s .56s ease-out both; }
+}
+@keyframes rule-rest { from { opacity: .88; } to { opacity: 0; } }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .sr-only, .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -57,5 +75,8 @@ html:has(dialog[open]) { overflow-y: hidden; }
 }
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-delay: 0s !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important;
+  }
 }

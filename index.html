@@ -10,36 +10,47 @@
   <meta property="og:title" content="銀座院 ウェブサイトデザイン｜東京皮膚科・形成外科">
   <meta property="og:description" content="銀座院の医師たちから始まる案と、実際の院内を巡る案。二つのデザインをご覧いただけます。">
   <meta property="og:url" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/">
-  <meta property="og:image" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/assets/share-overview.jpg?v=3">
+  <meta property="og:image" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/assets/share-overview.jpg?v=4">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <link rel="icon" type="image/webp" href="assets/clinic-symbol.webp">
-  <link rel="stylesheet" href="site.css?v=3">
-  <link rel="stylesheet" href="proposal.css?v=3">
+  <link rel="preload" href="assets/latin-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=4">
+  <link rel="stylesheet" href="proposal.css?v=4">
+  <script src="site.js?v=4" defer></script>
   <title>銀座院 ウェブサイトデザイン｜東京皮膚科・形成外科｜2案のご提案</title>
 </head>
 <body class="proposal">
 <a class="skip-link" href="#options">デザイン案へ移動</a>
-<header class="proposal-bar">
+<header class="proposal-bar" data-load-rule>
   <div class="studio-id"><img src="assets/clinic-symbol.webp" width="132" height="82" alt=""><span>東京皮膚科・形成外科<small>銀座院</small></span></div>
   <span class="status">デザイン確認用</span>
 </header>
 <main id="options">
-  <div class="proposal-heading"><h1>銀座院 ウェブサイトデザイン</h1><p>2つの案を開いてご覧いただけます。</p></div>
+  <div class="proposal-heading">
+    <h1><span>銀座院 ウェブサイトデザイン</span></h1>
+    <a class="film-link" href="assets/ginza-motion.mp4?v=4"><span class="play-mark" aria-hidden="true">▷</span> 2案の動きを動画で見る</a>
+  </div>
   <div class="editions">
-    <a class="edition option" href="./portrait/?v=3">
+    <a class="edition option" href="./portrait/?v=4" data-reveal>
       <div class="front cast-front" aria-hidden="true">
-        <span class="cover-name"><i>The</i> Doctors</span>
+        <span class="type-window"><span class="cover-name" lang="en"><i>The</i> Doctors</span></span>
         <div class="four-portraits">
-          <img src="assets/doctor-morikawa.webp" width="316" height="320" alt="">
-          <img src="assets/doctor-ikeda.webp" width="316" height="320" alt="">
-          <img src="assets/doctor-okuno.webp" width="202" height="240" alt="">
-          <img src="assets/doctor-asai.webp" width="240" height="248" alt="">
+          <span class="print-window"><img data-load-image src="assets/doctor-morikawa.webp" width="316" height="320" alt=""></span>
+          <span class="print-window"><img data-load-image src="assets/doctor-ikeda.webp" width="316" height="320" alt=""></span>
+          <span class="print-window"><img data-load-image src="assets/doctor-okuno.webp" width="202" height="240" alt=""></span>
+          <span class="print-window"><img data-load-image src="assets/doctor-asai.webp" width="240" height="248" alt=""></span>
         </div>
       </div>
       <div class="edition-caption"><div><p>案 1</p><h2>銀座院の医師たち</h2><span>4名のポートレートから、それぞれの横顔へ。</span></div><strong>案1を開く <i aria-hidden="true">↗</i></strong></div>
     </a>
-    <a class="edition option" href="./reception/?v=3">
-      <div class="front space-front" aria-hidden="true"><img src="assets/space-entry.webp" width="1124" height="748" alt=""><span lang="en">Ginza</span></div>
+    <a class="edition option" href="./reception/?v=4" data-reveal>
+      <div class="front space-front" aria-hidden="true">
+        <div class="space-photos">
+          <img data-load-image src="assets/space-entry.webp" width="1124" height="748" alt="">
+          <img class="next-room" src="assets/space-reception.webp" width="1124" height="748" alt="" loading="lazy">
+        </div>
+        <span class="space-title" lang="en"><span>Ginza</span></span>
+      </div>
       <div class="edition-caption"><div><p>案 2</p><h2>銀座院の空間</h2><span>受付から待合室へ、院内を5枚の写真で巡る。</span></div><strong>案2を開く <i aria-hidden="true">↗</i></strong></div>
     </a>
   </div>

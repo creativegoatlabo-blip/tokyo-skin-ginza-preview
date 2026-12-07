@@ -16,6 +16,8 @@
   --space-wash: #1b1c20a3;
   --space-print: #f0efec;
   --space-print-edge: #dfddd8;
+  --space-print-shadow: #1717191c;
+  --space-opening-ease: cubic-bezier(.21, .78, .18, 1);
   --space-gutter: clamp(22px, 4vw, 74px);
   --space-width: 1440px;
   --paper: var(--space-paper);
@@ -134,10 +136,15 @@
 }
 
 .space-figure,
+.space-aperture,
 .space-image,
 .space-image img {
   width: 100%;
   height: 100%;
+}
+
+.space-aperture {
+  overflow: hidden;
 }
 
 .space-image {
@@ -198,7 +205,12 @@
   text-shadow: 0 2px 26px var(--space-shadow);
 }
 
+.cover-title {
+  display: block;
+}
+
 .cover-rail {
+  position: relative;
   align-self: end;
   min-width: 230px;
   display: grid;
@@ -223,6 +235,64 @@
   letter-spacing: .095em;
   font-variant-numeric: tabular-nums;
   font-size: .68rem;
+}
+
+.space-preview {
+  position: absolute;
+  inset: auto 0 calc(100% + 12px) auto;
+  width: clamp(155px, 18vw, 200px);
+  padding: 7px 7px 0;
+  border: 1px solid var(--space-print-edge);
+  background: var(--space-paper);
+  color: var(--space-ink);
+  box-shadow: 0 10px 28px var(--space-shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 160ms var(--ease), transform 190ms var(--ease), visibility 190ms step-end;
+  pointer-events: none;
+}
+
+.space-preview[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms var(--ease), transform 220ms var(--ease);
+}
+
+.space-preview-image {
+  width: 100%;
+  aspect-ratio: 1.88;
+  overflow: hidden;
+  background: var(--space-print);
+}
+
+.space-preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.space-preview-label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  min-height: 29px;
+  font-size: .685rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.space-preview-label span {
+  padding-right: 6px;
+  border-right: 1px solid var(--space-line);
+  color: var(--space-muted);
+  font-size: .625rem;
+}
+
+.space-preview-label strong {
+  font-weight: 600;
 }
 
 .space-controls {
@@ -315,7 +385,7 @@
   padding: clamp(5px, .65vw, 9px);
   border: 1px solid var(--space-print-edge);
   background: var(--space-print);
-  transition: border-color 180ms var(--ease);
+  transition: border-color 180ms var(--ease), box-shadow 230ms var(--ease);
 }
 
 .physician-image img {
@@ -327,6 +397,7 @@
 
 .physician-list a:hover .physician-image {
   border-color: var(--space-muted);
+  box-shadow: 0 8px 23px var(--space-print-shadow);
 }
 
 .physician-caption {
@@ -553,6 +624,10 @@
     gap: 8px;
   }
 
+  .space-preview {
+    bottom: calc(100% + clamp(120px, 29vw, 204px));
+  }
+
   .space-status {
     grid-column: 2;
     padding-block: 4px;
@@ -607,9 +682,155 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .space-aperture {
+    animation: ginza-aperture 1220ms var(--space-opening-ease) both;
+  }
+
+  .cover-title {
+    overflow: hidden;
+    padding: .17em .15em .06em 0;
+    margin: -.17em -.15em -.06em 0;
+  }
+
+  .cover-title > span {
+    display: block;
+    animation: ginza-type 960ms 210ms var(--space-opening-ease) both;
+  }
+
+  .space-status {
+    animation: ginza-sign 730ms 470ms var(--ease) both;
+  }
+
+  .reception-page [data-reveal-state="waiting"] {
+    opacity: 0;
+  }
+
+  .reception-page [data-reveal-state="shown"] {
+    animation: ginza-text-in 620ms var(--space-opening-ease) both;
+  }
+
+  .physician-list li:nth-child(even) {
+    --print-delay: 65ms;
+  }
+
+  .reception-page .physician-image[data-reveal-state="shown"] {
+    animation: ginza-print-in 720ms var(--print-delay, 0ms) var(--space-opening-ease) both;
+  }
+
+  .reception-page .physician-caption[data-reveal-state="shown"] {
+    animation-delay: calc(95ms + var(--print-delay, 0ms));
+  }
+
+  .physician-list a:focus-visible [data-reveal],
+  .care-rails:focus-within {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .physician-list a:active .physician-image img {
+    transform: scale(.965);
+  }
+
+  .physician-image img {
+    transition: transform 320ms var(--ease);
+  }
+
+  .space-controls button:active span {
+    transform: scale(.83);
+  }
+
+  @media (hover: hover) {
+    .space-image img {
+      transition: scale 780ms var(--space-opening-ease);
+    }
+
+    .space-image:hover img {
+      scale: 1.02;
+    }
+
+    .physician-list a:hover .physician-image img {
+      transform: scale(.975);
+    }
+
+    .physician-list a:active .physician-image img {
+      transform: scale(.953);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .space-image {
+      animation: ginza-room-depth linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 77vh;
+    }
+
+    .physician-image[data-reveal-state="visible"] {
+      animation: ginza-print-depth linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+.space-controls button:active,
+.visit-button:active,
+.mobile-menu:active,
+.doctor-link:active {
+  background-color: var(--space-hover);
+  border-color: var(--space-porcelain);
+}
+
+.physician-list a:active .physician-image {
+  border-color: var(--space-ink);
+  box-shadow: 0 2px 10px var(--space-print-shadow);
+}
+
+@keyframes ginza-aperture {
+  from { clip-path: inset(23% 2.8% 27%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes ginza-type {
+  from { transform: translateY(132%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes ginza-sign {
+  from { opacity: .62; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ginza-room-depth {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(2.8vh) scale(1.105); }
+}
+
+@keyframes ginza-text-in {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ginza-print-in {
+  from { opacity: 0; clip-path: inset(13% 0 13%); transform: translateY(19px); }
+  to { opacity: 1; clip-path: inset(-12px -25px -26px); transform: translateY(0); }
+}
+
+@keyframes ginza-print-depth {
+  from { opacity: .77; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reception-page *, .reception-page *::before, .reception-page *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .reception-page .physician-more,
+  .reception-page .doctor-link span,
+  .reception-page .space-controls button span,
+  .reception-page .space-preview {
+    transform: none;
   }
 }

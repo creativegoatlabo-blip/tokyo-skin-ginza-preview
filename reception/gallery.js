@@ -3,6 +3,10 @@ const stage = gallery.querySelector("[data-gallery-stage]");
 const caption = gallery.querySelector("[data-gallery-label]");
 const number = gallery.querySelector("[data-gallery-current]");
 const controls = gallery.querySelector("[data-gallery-controls]");
+const preview = gallery.querySelector("[data-gallery-preview]");
+const previewMedia = preview.querySelector("[data-preview-media]");
+const previewDirection = preview.querySelector("[data-preview-direction]");
+const previewName = preview.querySelector("[data-preview-name]");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const views = [
@@ -17,14 +21,59 @@ let displayedImage = gallery.querySelector("[data-gallery-image]");
 let displayedIndex = 0;
 let requestedIndex = 0;
 let requestCount = 0;
+let currentFade;
 let startingTouch;
+let pointerStep;
+let keyboardStep;
+let previewStep;
+let previewRequest = 0;
+const thumbnails = new Map();
 
 function imageAsset(view, variant = "") {
   return `../assets/space-${view.file}${variant}.webp`;
 }
 
+function moveFrom(index, step) {
+  return (index + step + views.length) % views.length;
+}
+
+function loadThumbnail(index) {
+  if (!thumbnails.has(index)) {
+    const thumbnail = new Image();
+    thumbnail.alt = "";
+    thumbnail.src = imageAsset(views[index], "-thumb");
+    thumbnails.set(index, thumbnail.decode().then(() => thumbnail).catch(() => {
+      thumbnails.delete(index);
+      return null;
+    }));
+  }
+  return thumbnails.get(index);
+}
+
+async function showAdjacent(step) {
+  previewStep = step;
+  const request = ++previewRequest;
+  if (!step) {
+    preview.removeAttribute("data-open");
+    return;
+  }
+
+  const index = moveFrom(displayedIndex, step);
+  const thumbnail = await loadThumbnail(index);
+  if (request !== previewRequest) return;
+  if (!thumbnail) {
+    preview.removeAttribute("data-open");
+    return;
+  }
+
+  previewMedia.replaceChildren(thumbnail);
+  previewDirection.textContent = step > 0 ? "次の写真" : "前の写真";
+  previewName.textContent = views[index].label;
+  preview.setAttribute("data-open", "");
+}
+
 async function showNext(offset) {
-  requestedIndex = (requestedIndex + offset + views.length) % views.length;
+  requestedIndex = moveFrom(requestedIndex, offset);
   const index = requestedIndex;
   const request = ++requestCount;
   const view = views[index];
@@ -48,7 +97,7 @@ async function showNext(offset) {
   if (request !== requestCount) return;
 
   const previous = displayedImage;
-  previous.getAnimations().forEach(animation => animation.finish());
+  currentFade?.finish();
   previous.setAttribute("aria-hidden", "true");
   previous.removeAttribute("data-gallery-image");
   next.setAttribute("data-gallery-image", "");
@@ -57,21 +106,54 @@ async function showNext(offset) {
   if (motionPreference.matches) {
     previous.remove();
   } else {
-    const fade = next.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 470,
+    currentFade = next.animate([
+      { opacity: 0, transform: `translateX(${offset * 7}px)` },
+      { opacity: 1, transform: "translateX(0)" },
+    ], {
+      duration: 475,
       easing: "cubic-bezier(.2, .65, .3, 1)",
     });
-    fade.onfinish = () => previous.remove();
+    currentFade.onfinish = () => previous.remove();
   }
 
   displayedImage = next;
   displayedIndex = index;
   number.textContent = String(index + 1).padStart(2, "0");
   caption.textContent = view.label;
+  if (previewStep) showAdjacent(previewStep);
 }
 
 for (const button of controls.querySelectorAll("[data-gallery-step]")) {
-  button.addEventListener("click", () => showNext(Number(button.dataset.galleryStep)));
+  const step = Number(button.dataset.galleryStep);
+  button.addEventListener("click", () => showNext(step));
+  button.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse") return;
+    pointerStep = step;
+    showAdjacent(step);
+  });
+  button.addEventListener("focus", () => {
+    if (!button.matches(":focus-visible")) return;
+    keyboardStep = step;
+    showAdjacent(step);
+  });
+}
+
+controls.addEventListener("pointerleave", event => {
+  if (event.pointerType !== "mouse") return;
+  pointerStep = undefined;
+  showAdjacent(keyboardStep);
+});
+
+controls.addEventListener("focusout", event => {
+  if (controls.contains(event.relatedTarget)) return;
+  keyboardStep = undefined;
+  showAdjacent(pointerStep);
+});
+
+if (window.matchMedia("(hover: hover)").matches) {
+  window.addEventListener("load", () => {
+    for (const index of views.keys()) loadThumbnail(index);
+  }, { once: true });
 }
 
 gallery.addEventListener("keydown", event => {
@@ -100,6 +182,10 @@ stage.addEventListener("pointerup", event => {
 
 stage.addEventListener("pointercancel", () => {
   startingTouch = undefined;
+});
+
+motionPreference.addEventListener("change", event => {
+  if (event.matches) currentFade?.finish();
 });
 
 controls.hidden = false;
