@@ -1,4 +1,19 @@
 @font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/latin-display.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/latin-italic.woff2") format("woff2");
+  font-style: italic; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("assets/latin-sans.woff2") format("woff2");
+  font-style: normal; font-weight: 200 800; font-display: swap;
+}
+@font-face {
   font-family: "Ginza Mincho";
   src: url("assets/serif-jp.woff2?v=2") format("woff2");
   font-weight: 200 900;
@@ -6,6 +21,8 @@
   font-display: swap;
 }
 :root {
+  --display-latin: "Instrument Serif", Georgia, serif;
+  --sans-latin: "Manrope", "Helvetica Neue", Arial, sans-serif;
   --jp-serif: "Ginza Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
   --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, sans-serif;
   --latin: "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;

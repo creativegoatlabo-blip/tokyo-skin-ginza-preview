@@ -4,105 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="東京皮膚科・形成外科 銀座院のサイトリニューアル制作確認用。">
+  <meta name="description" content="東京皮膚科・形成外科 銀座院。院内の風景、診療を担当する医師と初診のご案内。">
   <link rel="icon" type="image/webp" href="../assets/clinic-symbol.webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="銀座院の診療空間｜東京皮膚科・形成外科 銀座院">
-  <meta property="og:description" content="案2。支給いただいた院内写真を巡り、診療を担当する医師と受診の流れをご覧いただけます。">
+  <meta property="og:title" content="銀座の空間｜東京皮膚科・形成外科 銀座院">
+  <meta property="og:description" content="銀座院の院内風景と、診療を担当する医師をご覧いただけます。">
   <meta property="og:url" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/reception/">
-  <meta property="og:image" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/assets/share-reception.jpg">
+  <meta property="og:image" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/assets/share-reception.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <title>東京皮膚科・形成外科 銀座院｜院内から入るデザイン案</title>
-  <link rel="stylesheet" href="../site.css?v=2">
-  <link rel="stylesheet" href="reception.css">
+  <title>銀座の空間｜東京皮膚科・形成外科 銀座院</title>
+  <link rel="stylesheet" href="../site.css?v=3">
+  <link rel="stylesheet" href="reception.css?v=3">
 </head>
 <body class="reception-page">
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="clinic-header" id="top">
     <div class="space-frame clinic-bar">
-      <a class="clinic-name" href="#top" aria-label="東京皮膚科・形成外科 銀座院 トップ"><img src="../assets/clinic-symbol.webp" width="132" height="82" alt=""><span class="clinic-word">東京皮膚科・形成外科 <small>銀座院</small></span></a>
+      <a class="clinic-name" href="#top" aria-label="東京皮膚科・形成外科 銀座院 トップ">
+        東京皮膚科・形成外科 <small>銀座院</small>
+      </a>
       <nav class="clinic-nav" aria-label="メインメニュー">
         <a href="#doctors">医師紹介</a>
         <a href="#care">診療案内</a>
-        <a href="https://www.251901.net/about/" data-dialog="visit">アクセス</a>
       </nav>
-      <a class="visit-button" href="https://www.251901.net/about/" data-dialog="visit">初診案内 <span aria-hidden="true">＋</span></a>
+      <a class="visit-button" href="https://www.251901.net/about/" data-dialog="visit">初診案内 <span aria-hidden="true">↗</span></a>
       <a class="mobile-menu" href="#care" data-dialog="menu" aria-label="メニュー"><span aria-hidden="true"></span></a>
     </div>
   </header>
   <main id="main">
-    <section class="space-frame space-opening" aria-labelledby="opening-title">
-      <div class="opening-line">
-        <h1 id="opening-title"><span>銀座二丁目の</span><span>診察室へ。</span></h1>
-        <div class="opening-guide">
-          <p>皮膚科・形成外科の保険診療と、<br>美容外科・美容皮膚科の自由診療。</p>
-          <div class="opening-links">
-            <a href="#care">診療のご案内 <span aria-hidden="true">↓</span></a>
-            <a href="#doctors">銀座院の医師 <span aria-hidden="true">↓</span></a>
-          </div>
+    <section class="space-opening" aria-labelledby="opening-title" data-gallery>
+      <figure class="space-figure">
+        <div class="space-image" data-gallery-stage data-view="entry">
+          <img data-gallery-image data-view="entry" src="../assets/space-entry.webp"
+            srcset="../assets/space-entry-mobile.webp 560w, ../assets/space-entry.webp 1124w"
+            sizes="(max-width: 680px) 1124px, 100vw" width="1124" height="748"
+            alt="銀座院の受付と待合室。通路に沿って石調の壁と照明が続く。" fetchpriority="high">
         </div>
-      </div>
-      <div class="space-gallery" data-gallery role="region" aria-label="銀座院の院内写真">
-        <figure class="space-figure">
-          <div class="space-image">
-            <img data-gallery-image src="../assets/space-waiting.webp"
-              srcset="../assets/space-waiting-mobile.webp 560w, ../assets/space-waiting.webp 1124w"
-              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1400px) 74vw, 1040px"
-              width="1124" height="748" alt="銀座院の待合室。ソファの奥に受付がある。" fetchpriority="high">
-          </div>
-          <figcaption class="space-legend">
+        <figcaption class="space-frame cover" aria-label="写真の切り替え">
+          <h1 id="opening-title"><span lang="en">Ginza</span><span class="sr-only"> 銀座の空間</span></h1>
+          <div class="cover-rail">
             <div class="space-status" aria-live="polite" aria-atomic="true">
               <span class="space-index"><span class="sr-only">写真 </span><span data-gallery-current>01</span><span class="space-total"> / 05</span></span>
-              <span data-gallery-label>待合室</span>
+              <span data-gallery-label>受付・待合</span>
             </div>
             <div class="space-controls" data-gallery-controls hidden>
               <button type="button" aria-label="前の写真" data-gallery-step="-1"><span aria-hidden="true">←</span></button>
               <button type="button" aria-label="次の写真" data-gallery-step="1"><span aria-hidden="true">→</span></button>
             </div>
-          </figcaption>
-        </figure>
-        <div class="space-previews" data-gallery-previews hidden>
-          <button type="button" data-gallery-preview="0" aria-label="受付の写真を見る">
-            <img src="../assets/space-reception-thumb.webp" width="314" height="209" alt="" loading="lazy">
-            <span><span data-gallery-preview-name>受付</span><span aria-hidden="true">↗</span></span>
-          </button>
-          <button type="button" data-gallery-preview="1" aria-label="院内の廊下の写真を見る">
-            <img src="../assets/space-corridor-thumb.webp" width="314" height="209" alt="" loading="lazy">
-            <span><span data-gallery-preview-name>院内の廊下</span><span aria-hidden="true">↗</span></span>
-          </button>
-        </div>
-      </div>
+          </div>
+        </figcaption>
+      </figure>
+      <a class="doctor-link" href="#doctors">銀座院の医師 <span aria-hidden="true">↓</span></a>
     </section>
-    <section class="space-frame physician-section" id="doctors" aria-labelledby="physicians-title">
-      <div class="section-line">
+    <section class="physician-section" id="doctors" aria-labelledby="physicians-title">
+      <div class="space-frame section-line">
         <h2 id="physicians-title">銀座院の医師</h2>
         <a class="section-link" href="https://www.251901.net/#drcalendar">担当医の診療日 <span aria-hidden="true">↗</span></a>
       </div>
-      <ul class="physician-list">
+      <ul class="space-frame physician-list">
         <li>
           <a href="https://www.251901.net/doctors/%E6%A3%AE%E5%B7%9D%E4%B8%80%E5%BD%A6/" data-dialog="morikawa">
-            <img src="../assets/morikawa.webp" alt="" width="137" height="206" loading="lazy">
-            <span class="physician-caption"><span class="physician-field">銀座院 院長</span><strong>森川 一彦</strong><span class="physician-more">プロフィール <span aria-hidden="true">＋</span></span></span>
+            <span class="physician-image"><img src="../assets/doctor-morikawa.webp" alt="" width="316" height="320" loading="lazy"></span>
+            <span class="physician-caption"><span class="physician-field">銀座院 院長</span><strong>森川 一彦</strong><span class="physician-more" aria-hidden="true">＋</span></span>
           </a>
         </li>
         <li>
           <a href="https://www.251901.net/doctors/%E6%B1%A0%E7%94%B0-%E6%AC%A3%E7%94%9F/" data-dialog="ikeda">
-            <img src="../assets/ikeda.webp" alt="" width="137" height="206" loading="lazy">
-            <span class="physician-caption"><span class="physician-field">総院長</span><strong>池田 欣生</strong><span class="physician-more">プロフィール <span aria-hidden="true">＋</span></span></span>
+            <span class="physician-image"><img src="../assets/doctor-ikeda.webp" alt="" width="316" height="320" loading="lazy"></span>
+            <span class="physician-caption"><span class="physician-field">総院長</span><strong>池田 欣生</strong><span class="physician-more" aria-hidden="true">＋</span></span>
           </a>
         </li>
         <li>
           <a href="https://www.251901.net/doctors/%E5%A5%A5%E9%87%8E%E5%85%AC%E6%88%90/" data-dialog="okuno">
-            <img src="../assets/okuno.webp" alt="" width="137" height="206" loading="lazy">
-            <span class="physician-caption"><span class="physician-field">皮膚科・美容皮膚科</span><strong>奥野 公成</strong><span class="physician-more">プロフィール <span aria-hidden="true">＋</span></span></span>
+            <span class="physician-image"><img src="../assets/doctor-okuno.webp" alt="" width="202" height="240" loading="lazy"></span>
+            <span class="physician-caption"><span class="physician-field">皮膚科・美容皮膚科</span><strong>奥野 公成</strong><span class="physician-more" aria-hidden="true">＋</span></span>
           </a>
         </li>
         <li>
           <a href="https://www.251901.net/doctors/%E6%B5%85%E4%BA%95-%E5%87%9C%E5%A4%AA%E9%83%8E/" data-dialog="asai">
-            <img src="../assets/asai.webp" alt="" width="137" height="206" loading="lazy">
-            <span class="physician-caption"><span class="physician-field">形成外科</span><strong>浅井 凜太郎</strong><span class="physician-more">プロフィール <span aria-hidden="true">＋</span></span></span>
+            <span class="physician-image"><img src="../assets/doctor-asai.webp" alt="" width="240" height="248" loading="lazy"></span>
+            <span class="physician-caption"><span class="physician-field">形成外科</span><strong>浅井 凜太郎</strong><span class="physician-more" aria-hidden="true">＋</span></span>
           </a>
         </li>
       </ul>
@@ -129,8 +112,8 @@
       <a class="section-link" href="https://www.251901.net/about/" data-dialog="visit">初診・アクセス <span aria-hidden="true">↗</span></a>
     </div>
     <div class="space-frame preview-links">
-      <a href="../">制作確認用</a>
-      <a href="../portrait/">他のデザイン案 <span aria-hidden="true">↗</span></a>
+      <a href="../?v=3">制作確認用</a>
+      <a href="../portrait/?v=3">他のデザイン案 <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 <dialog class="modal" id="dialog-morikawa" aria-labelledby="dialog-morikawa-heading">
@@ -138,7 +121,7 @@
     <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる" autofocus>×</button></form>
 
     <div class="profile">
-      <img src="../assets/morikawa.webp" alt="" width="137" height="206" loading="lazy">
+      <img src="../assets/doctor-morikawa.webp" alt="" width="316" height="320" loading="lazy">
       <div>
         <p class="profile-field">銀座院 院長 ／ 形成外科・美容外科</p>
         <h2 id="dialog-morikawa-heading">森川 一彦</h2>
@@ -157,7 +140,7 @@
     <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる" autofocus>×</button></form>
 
     <div class="profile">
-      <img src="../assets/ikeda.webp" alt="" width="137" height="206" loading="lazy">
+      <img src="../assets/doctor-ikeda.webp" alt="" width="316" height="320" loading="lazy">
       <div>
         <p class="profile-field">総院長 ／ 形成外科・美容外科</p>
         <h2 id="dialog-ikeda-heading">池田 欣生</h2>
@@ -176,7 +159,7 @@
     <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる" autofocus>×</button></form>
 
     <div class="profile">
-      <img src="../assets/okuno.webp" alt="" width="137" height="206" loading="lazy">
+      <img src="../assets/doctor-okuno.webp" alt="" width="202" height="240" loading="lazy">
       <div>
         <p class="profile-field">皮膚科・美容皮膚科</p>
         <h2 id="dialog-okuno-heading">奥野 公成</h2>
@@ -195,7 +178,7 @@
     <form method="dialog"><button type="submit" class="modal-close" aria-label="閉じる" autofocus>×</button></form>
 
     <div class="profile">
-      <img src="../assets/asai.webp" alt="" width="137" height="206" loading="lazy">
+      <img src="../assets/doctor-asai.webp" alt="" width="240" height="248" loading="lazy">
       <div>
         <p class="profile-field">形成外科</p>
         <h2 id="dialog-asai-heading">浅井 凜太郎</h2>
@@ -255,7 +238,7 @@
     </nav>
   </div>
 </dialog>
-<script src="../site.js?v=2" defer></script>
-  <script src="gallery.js" defer></script>
+<script src="../site.js?v=3" defer></script>
+  <script src="gallery.js?v=3" defer></script>
 </body>
 </html>
