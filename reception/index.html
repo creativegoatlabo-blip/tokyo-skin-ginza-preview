@@ -4,31 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="東京皮膚科・形成外科 銀座院の院内、総院長 池田欣生と銀座院の医師、保険診療・自由診療のご案内。">
+  <meta name="description" content="東京皮膚科・形成外科 銀座院の院内、総院長 池田欣生と銀座院の医師、診療内容と医師ブログ、初診・アクセスのご案内。">
   <link rel="icon" type="image/webp" href="../assets/clinic-symbol.webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="銀座院の空間と人｜東京皮膚科・形成外科 銀座院">
   <meta property="og:description" content="東京皮膚科・形成外科 銀座院の院内と、総院長 池田欣生、銀座院で診療を担当する医師。">
-  <meta property="og:url" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/reception/?v=5">
-  <meta property="og:image" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/assets/share-reception.jpg?v=5">
+  <meta property="og:url" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/reception/?v=6">
+  <meta property="og:image" content="https://creativegoatlabo-blip.github.io/tokyo-skin-ginza-preview/assets/share-reception.jpg?v=6">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <title>東京皮膚科・形成外科 銀座院｜銀座院の空間と人</title>
-  <link rel="stylesheet" href="../site.css?v=5">
-  <link rel="stylesheet" href="reception.css?v=5">
+  <link rel="stylesheet" href="../site.css?v=6">
+  <link rel="stylesheet" href="reception.css?v=6">
 </head>
 <body class="reception-page">
   <a class="skip-link" href="#main">本文へ移動</a>
+  <!-- shared-contact-top -->
+<nav class="contact-strip" aria-label="銀座院の予約・お問い合わせ">
+  <div class="contact-strip-inner">
+    <span class="contact-desk-name">銀座院 受付</span>
+    <a class="strip-phone" href="tel:0335458000"><span>電話予約</span><b>03-3545-8000</b></a>
+    <a class="strip-form" href="https://docs.google.com/forms/d/e/1FAIpQLSf3v5bXimBLv24unMcRZiY8LXs3pv3y4reW_pS_yhkE4bviDQ/viewform">お問い合わせフォーム <i class="contact-arrow" aria-hidden="true"></i></a>
+  </div>
+</nav>
+<!-- /shared-contact-top -->
   <header class="ink-panel" id="top">
     <div class="folio-width clinic-bar" data-load-rule>
       <a class="masthead" href="#top">東京皮膚科・形成外科 <span>銀座院</span></a>
       <nav class="masthead-links" aria-label="メインメニュー">
         <a href="#doctors">医師紹介</a>
         <a href="#care">診療案内</a>
+        <a class="journal-nav" href="#journal">医師ブログ</a>
+        <a href="#access">アクセス</a>
       </nav>
       <a class="booking-link" href="https://www.251901.net/about/" data-dialog="visit">初診案内 <span aria-hidden="true">↗</span></a>
       <a class="menu-link" href="#care" data-dialog="menu" aria-label="メニュー"><span aria-hidden="true"></span></a>
+      <a class="journal-mobile" href="#journal">医師ブログ <span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <main id="main">
@@ -48,20 +60,15 @@
               <img data-gallery-image data-load-image data-view="reception" src="../assets/space-reception.webp"
                 width="1124" height="748" alt="銀座院の受付。窓に沿って受付カウンターとソファが並ぶ。" fetchpriority="high">
             </div>
-            <div class="gallery-detail">
-              <img data-gallery-detail data-view="corridor" src="../assets/space-corridor.webp" width="1114" height="749" alt="">
-              <div class="gallery-detail-caption" aria-hidden="true" hidden><span>次の写真</span><strong data-gallery-detail-label>院内の廊下</strong></div>
-              <button class="gallery-detail-hit" data-gallery-detail-hit type="button" tabindex="-1" aria-label="次の写真を見る 院内の廊下" hidden></button>
-            </div>
           </div>
           <div class="gallery-index">
             <div class="gallery-status" aria-live="polite" aria-atomic="true">
               <span data-gallery-label>受付と待合室</span>
-              <span class="gallery-count"><span data-gallery-current>1</span> / 5</span>
+              <span class="sr-only"><span data-gallery-current>1</span> / 5</span>
             </div>
             <div class="gallery-controls" data-gallery-controls hidden>
               <button type="button" aria-label="前の写真" data-gallery-step="-1"><span aria-hidden="true">←</span></button>
-              <button type="button" aria-label="次の写真" data-gallery-step="1"><span aria-hidden="true">→</span></button>
+              <button type="button" data-gallery-step="1"><span>次の院内写真を見る</span><span aria-hidden="true">→</span></button>
             </div>
           </div>
         </div>
@@ -83,54 +90,146 @@
           </a>
           <p>形成外科・美容外科</p>
           <p>2023年 第111回<br class="narrow-break">日本美容外科学会 会長</p>
+          <a class="physician-blog lead-blog" href="https://251901.net/biyoujisyo/">池田総院長のブログ <span aria-hidden="true">↗</span></a>
         </div>
         <ul class="physicians-team" aria-label="銀座院で診療を担当する医師">
           <li data-reveal>
-            <a href="https://www.251901.net/doctors/%E6%A3%AE%E5%B7%9D%E4%B8%80%E5%BD%A6/" data-dialog="morikawa">
+            <a class="physician-profile" href="https://www.251901.net/doctors/%E6%A3%AE%E5%B7%9D%E4%B8%80%E5%BD%A6/" data-dialog="morikawa">
               <picture><img src="../assets/doctor-morikawa.webp" width="316" height="320" alt="" loading="lazy"></picture>
               <small>銀座院 院長</small><strong>森川 一彦</strong><span class="physician-mark" aria-hidden="true">↗</span>
             </a>
+            <a class="physician-blog" href="https://medicalkiss.com/morikawa_blog/" aria-label="森川医師のブログ">ブログ <span aria-hidden="true">↗</span></a>
           </li>
           <li data-reveal>
-            <a href="https://www.251901.net/doctors/%E5%A5%A5%E9%87%8E%E5%85%AC%E6%88%90/" data-dialog="okuno">
+            <a class="physician-profile" href="https://www.251901.net/doctors/%E5%A5%A5%E9%87%8E%E5%85%AC%E6%88%90/" data-dialog="okuno">
               <picture><img src="../assets/doctor-okuno.webp" width="202" height="240" alt="" loading="lazy"></picture>
               <small>皮膚科・美容皮膚科</small><strong>奥野 公成</strong><span class="physician-mark" aria-hidden="true">↗</span>
             </a>
+            <a class="physician-blog" href="https://e-onetower.jp/okuno/" aria-label="奥野医師のブログ">ブログ <span aria-hidden="true">↗</span></a>
           </li>
           <li data-reveal>
-            <a href="https://www.251901.net/doctors/%E6%B5%85%E4%BA%95-%E5%87%9C%E5%A4%AA%E9%83%8E/" data-dialog="asai">
+            <a class="physician-profile" href="https://www.251901.net/doctors/%E6%B5%85%E4%BA%95-%E5%87%9C%E5%A4%AA%E9%83%8E/" data-dialog="asai">
               <picture><img src="../assets/doctor-asai.webp" width="240" height="248" alt="" loading="lazy"></picture>
               <small>形成外科</small><strong>浅井 凜太郎</strong><span class="physician-mark" aria-hidden="true">↗</span>
             </a>
+            <a class="physician-blog" href="https://www.instagram.com/dr.rintaro/" aria-label="浅井医師のInstagram">Instagram <span aria-hidden="true">↗</span></a>
           </li>
         </ul>
+        <a class="physicians-reception" href="#contact">銀座院の初診・お問い合わせ <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    <section class="ink-panel clinic-care" id="care" aria-labelledby="care-heading">
+    <section class="clinic-care" id="care" aria-labelledby="care-heading">
       <div class="folio-width care-layout">
-        <h2 id="care-heading" data-reveal>診療のご案内</h2>
-        <div class="care-choices">
-          <a href="https://www.251901.net/faq-2/" data-dialog="insurance">
-            <span><small>保険診療</small><strong>皮膚科・形成外科</strong></span><span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.251901.net/service/" data-dialog="aesthetic">
-            <span><small>自由診療</small><strong>美容外科・美容皮膚科</strong></span><span aria-hidden="true">↗</span>
-          </a>
+        <figure class="care-detail" data-reveal>
+          <img src="../assets/space-corridor.webp" width="1114" height="749" alt="石調の壁に沿って照明が続く銀座院の廊下" loading="lazy">
+        </figure>
+        <div class="care-copy">
+          <h2 id="care-heading" data-reveal>診療のご案内</h2>
+          <p>皮膚やまぶたの症状から、美容医療のご相談まで。</p>
+          <div class="care-choices">
+            <a href="https://www.251901.net/faq-2/" data-dialog="insurance">
+              <span><small>保険診療</small><strong>皮膚科・形成外科</strong><em>皮膚の症状、できもの、傷あと、まぶたのお悩み</em></span><span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.251901.net/service/" data-dialog="aesthetic">
+              <span><small>自由診療</small><strong>美容外科・美容皮膚科</strong><em>目元の印象や肌の美容に関するご相談</em></span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <a class="rule-link care-reading" href="https://www.251901.net/service/blepharoptosis/">眼瞼下垂の診療案内 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
-  </main>
-  <footer class="folio-width footer" id="visit">
-    <div class="footer-main">
-      <div>
-        <strong>東京皮膚科・形成外科 銀座院</strong>
-        <address>東京都中央区銀座2-11-8 ラウンドクロス銀座3F</address>
+    <section class="journal" id="journal" aria-labelledby="journal-heading">
+      <div class="folio-width journal-sheet">
+        <header class="journal-title">
+          <h2 id="journal-heading">医師ブログ</h2>
+          <a href="#journal-authors" class="rule-link">医師別のブログ <span aria-hidden="true">↓</span></a>
+        </header>
+        <div class="journal-layout">
+          <article class="journal-book" data-reveal>
+            <p class="journal-byline">総院長 池田 欣生</p>
+            <h3><a href="https://251901.net/biyoujisyo/">本音美容辞書 <span aria-hidden="true">↗</span></a></h3>
+            <p class="journal-deck">池田総院長が、美容医療や学会活動について綴るブログです。</p>
+            <a class="rule-link" href="https://251901.net/biyoujisyo/category/society/">学会・海外交流の記事 <span aria-hidden="true">↗</span></a>
+          </article>
+          <div class="journal-articles" data-reveal>
+            <h3>記事を読む</h3>
+            <ul class="journal-reading">
+              <li><a href="https://jsas111.umin.jp/greeting.html"><small>池田 欣生 ／ 第111回日本美容外科学会</small><span>学会長挨拶 <span aria-hidden="true">↗</span></span></a></li>
+              <li><a href="https://medicalkiss.com/morikawa_blog/?p=4202"><small>森川 一彦 ／ <time datetime="2015-09-03">2015年9月3日</time></small><span>お勉強に励んでいます。−医者は一生勉強です。−Ⅷ <span aria-hidden="true">↗</span></span></a></li>
+              <li><a href="https://e-onetower.jp/okuno/new/online/"><small>奥野 公成 ／ <time datetime="2020-07-08">2020年7月8日</time></small><span>初めてのネット配信皮膚科学会が新鮮！？ <span aria-hidden="true">↗</span></span></a></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="journal-authors" id="journal-authors" aria-label="医師ごとのブログと発信">
+          <li data-reveal><a href="https://251901.net/biyoujisyo/"><span><strong>池田 欣生</strong><small>本音美容辞書</small></span><span aria-hidden="true">↗</span></a></li>
+          <li data-reveal><a href="https://medicalkiss.com/morikawa_blog/"><span><strong>森川 一彦</strong><small>ドクター森川ブログ</small></span><span aria-hidden="true">↗</span></a></li>
+          <li data-reveal><a href="https://e-onetower.jp/okuno/"><span><strong>奥野 公成</strong><small>超皮膚科学</small></span><span aria-hidden="true">↗</span></a></li>
+          <li data-reveal><a href="https://www.instagram.com/dr.rintaro/"><span><strong>浅井 凜太郎</strong><small>Instagram</small></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
-      <a class="rule-link" href="https://www.251901.net/about/" data-dialog="visit">初診・アクセス <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="visit-section" id="visit" aria-labelledby="visit-heading">
+      <div class="folio-width visit-layout">
+        <h2 id="visit-heading" data-reveal>初めての方へ</h2>
+        <div class="visit-copy" data-reveal>
+          <p class="visit-summary">初診は事前予約制です。</p>
+          <p>銀座院へお電話でご予約ください。診療内容や担当医に迷うときは、気になる症状を受付へお伝えください。</p>
+          <p class="visit-hours">外来受付 11:00〜12:30／18:00〜19:30 <span>日曜休診</span></p>
+          <div class="visit-actions">
+            <a class="folio-cta" href="https://www.251901.net/about/" data-dialog="visit">銀座院の初診案内 <span aria-hidden="true">↗</span></a>
+            <a class="rule-link" href="https://www.251901.net/hours/">公式の診療時間 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="access-section" id="access" aria-labelledby="access-heading">
+      <div class="folio-width access-layout">
+        <div class="access-copy">
+          <h2 id="access-heading" data-reveal>銀座院へのアクセス</h2>
+          <address class="access-address">
+            <span>東京都中央区銀座</span>
+            <strong>2–11–8</strong>
+            <span>ラウンドクロス銀座 3F</span>
+          </address>
+          <div class="access-actions">
+            <a class="rule-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%E3%82%AF%E3%83%AD%E3%82%B9%E9%8A%80%E5%BA%A7">地図を開く <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="access-route" data-reveal>
+          <h3>最寄り駅から</h3>
+          <dl class="station-list">
+            <div><dt>銀座駅 <small>A13出口</small></dt><dd>徒歩3分</dd></div>
+            <div><dt>東銀座駅 <small>A8出口</small></dt><dd>徒歩1分</dd></div>
+            <div><dt>銀座一丁目駅 <small>9・10番出口</small></dt><dd>徒歩2分</dd></div>
+          </dl>
+          <a class="rule-link station-guide" href="https://www.251901.net/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9/">駅からの道順 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <!-- shared-contact-end -->
+<section class="contact-end" id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">ご予約・お問い合わせ</h2>
+  <p>初診のご予約はお電話で承ります。診療に関するご質問は、フォームからもお寄せいただけます。</p>
+  <div class="contact-methods">
+    <a class="end-phone" href="tel:0335458000"><small>銀座院の電話受付</small><span>03-3545-8000</span></a>
+    <a class="end-form" href="https://docs.google.com/forms/d/e/1FAIpQLSf3v5bXimBLv24unMcRZiY8LXs3pv3y4reW_pS_yhkE4bviDQ/viewform"><span>お問い合わせフォーム</span><i class="contact-arrow" aria-hidden="true"></i></a>
+  </div>
+</section>
+<!-- /shared-contact-end -->
+  </main>
+  <footer class="folio-width footer">
+    <div class="footer-main">
+      <a class="footer-brand" href="#top">東京皮膚科・形成外科 銀座院</a>
+      <nav class="footer-navigation" aria-label="ページ内のご案内">
+        <a href="#doctors">医師紹介</a>
+        <a href="#journal">医師ブログ</a>
+        <a href="#visit">初診案内</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
     </div>
     <nav class="preview-links" aria-label="制作確認用のリンク">
-      <a href="../?v=5">制作確認用</a>
-      <a href="../portrait/?v=5">他のデザイン案 <span aria-hidden="true">↗</span></a>
+      <a href="../?v=6">制作確認用</a>
+      <a href="../portrait/?v=6">他のデザイン案 <span aria-hidden="true">↗</span></a>
     </nav>
   </footer>
 <dialog class="modal" id="dialog-ikeda" aria-labelledby="dialog-ikeda-heading">
@@ -149,6 +248,7 @@
     <div class="modal-links">
       <a href="https://www.251901.net/doctors/%E6%B1%A0%E7%94%B0-%E6%AC%A3%E7%94%9F/">公式プロフィール <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/#drcalendar">公式サイトの担当医案内 <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://251901.net/biyoujisyo/">池田総院長のブログ <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/about/" data-dialog="visit">銀座院の初診案内 <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -169,6 +269,7 @@
     <div class="modal-links">
       <a href="https://www.251901.net/doctors/%E6%A3%AE%E5%B7%9D%E4%B8%80%E5%BD%A6/">公式プロフィール <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/#drcalendar">公式サイトの担当医案内 <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://medicalkiss.com/morikawa_blog/">森川医師のブログ <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/about/" data-dialog="visit">銀座院の初診案内 <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -189,6 +290,7 @@
     <div class="modal-links">
       <a href="https://www.251901.net/doctors/%E5%A5%A5%E9%87%8E%E5%85%AC%E6%88%90/">公式プロフィール <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/#drcalendar">公式サイトの担当医案内 <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://e-onetower.jp/okuno/">奥野医師のブログ <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/about/" data-dialog="visit">銀座院の初診案内 <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -209,6 +311,7 @@
     <div class="modal-links">
       <a href="https://www.251901.net/doctors/%E6%B5%85%E4%BA%95-%E5%87%9C%E5%A4%AA%E9%83%8E/">公式プロフィール <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/#drcalendar">公式サイトの担当医案内 <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/dr.rintaro/">浅井医師のInstagram <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.251901.net/about/" data-dialog="visit">銀座院の初診案内 <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -220,7 +323,10 @@
     <p>初めての方は、銀座院へ事前にお電話でご予約ください。診療科や医師に迷うときは、受付に気になる症状をお伝えください。</p>
     <div class="visit-address"><strong>東京皮膚科・形成外科 銀座院</strong><br>東京都中央区銀座2-11-8 ラウンドクロス銀座3F<br>銀座駅 A13出口から徒歩3分</div>
     <div class="modal-links">
-      <a href="tel:0335458000">銀座院の受付に電話　03-3545-8000</a>
+      <!-- shared-contact-visit -->
+<a href="tel:0335458000">銀座院の受付に電話　03-3545-8000 <span aria-hidden="true">↗</span></a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSf3v5bXimBLv24unMcRZiY8LXs3pv3y4reW_pS_yhkE4bviDQ/viewform">お問い合わせフォーム <span aria-hidden="true">↗</span></a>
+<!-- /shared-contact-visit -->
       <a href="https://www.251901.net/about/">公式の診療時間・受診案内 <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%E3%82%AF%E3%83%AD%E3%82%B9%E9%8A%80%E5%BA%A7">地図を開く <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
@@ -255,11 +361,20 @@
     <nav class="modal-links" aria-label="モバイルメニュー">
       <a href="#doctors" data-close-dialog>医師紹介 <span class="arrow" aria-hidden="true">↓</span></a>
       <a href="#care" data-close-dialog>診療案内 <span class="arrow" aria-hidden="true">↓</span></a>
+      <a href="#journal" data-close-dialog>医師ブログ <span class="arrow" aria-hidden="true">↓</span></a>
+      <a href="#access" data-close-dialog>アクセス <span class="arrow" aria-hidden="true">↓</span></a>
+      <a href="#contact" data-close-dialog>お問い合わせ <span class="arrow" aria-hidden="true">↓</span></a>
       <a href="https://www.251901.net/about/" data-dialog="visit">初診・アクセス <span class="arrow" aria-hidden="true">＋</span></a>
     </nav>
   </div>
 </dialog>
-<script src="../site.js?v=5" defer></script>
-  <script src="gallery.js?v=5" defer></script>
+<script src="../site.js?v=6" defer></script>
+  <script src="gallery.js?v=6" defer></script>
+  <!-- shared-contact-dock -->
+<nav class="contact-dock" aria-label="銀座院の予約・お問い合わせ">
+  <a href="tel:0335458000"><small>電話で予約</small><b>03-3545-8000</b></a>
+  <a class="dock-form" href="https://docs.google.com/forms/d/e/1FAIpQLSf3v5bXimBLv24unMcRZiY8LXs3pv3y4reW_pS_yhkE4bviDQ/viewform">お問い合わせフォーム <i class="contact-arrow" aria-hidden="true"></i></a>
+</nav>
+<!-- /shared-contact-dock -->
 </body>
 </html>

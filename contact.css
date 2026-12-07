@@ -1,0 +1,147 @@
+/* One reception desk for every physician and both proposals. */
+.portrait-edition {
+  --desk-paper: #f5f1ea;
+  --desk-ink: #302630;
+  --desk-note: #655a5e;
+  --desk-rule: #c8bdbe;
+  --desk-inverse: #392b36;
+  --desk-white: #faf5ec;
+  --desk-margin: clamp(22px,5.6vw,100px);
+  --desk-width: 1792px;
+}
+.reception-page {
+  --desk-paper: #292521;
+  --desk-ink: #f4eee5;
+  --desk-note: #d8cbbc;
+  --desk-rule: #6e645a;
+  --desk-inverse: #e9e1d6;
+  --desk-white: #28231e;
+  --desk-margin: clamp(29px,4.6vw,82px);
+  --desk-width: 1512px;
+}
+.contact-strip {
+  z-index:20;
+  position:sticky;
+  top:0;
+  background:var(--desk-paper);
+  color:var(--desk-ink);
+  border-bottom:1px solid var(--desk-rule);
+}
+.contact-strip-inner {
+  width:min(calc(100% - 2 * var(--desk-margin)),var(--desk-width));
+  display:flex;
+  align-items:center;
+  gap:clamp(16px,2.1vw,37px);
+  margin-inline:auto;
+}
+.contact-desk-name {
+  margin-right:auto;
+  font:500 11px/1.45 var(--sans);
+  letter-spacing:.09em;
+  color:var(--desk-note);
+}
+.contact-strip a,.contact-dock a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  gap:10px;
+  white-space:nowrap;
+  font:500 12px/1.4 var(--sans);
+}
+.strip-phone span { font-size:11px; color:var(--desk-note); }
+.strip-phone b,.contact-dock b {
+  font:520 14px/1.2 var(--sans-latin);
+  letter-spacing:.025em;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.strip-form::before {
+  content:"";
+  width:1px;
+  height:15px;
+  margin-right:clamp(6px,1.1vw,17px);
+  background:var(--desk-rule);
+}
+.contact-arrow {
+  display:inline-block; position:relative;
+  width:13px; height:1px;
+  flex:none;
+  transform:rotate(-43deg);
+  background:currentColor;
+}
+.contact-arrow::after {
+  content:"";
+  position:absolute; top:-3px; right:0;
+  width:7px; height:7px;
+  border-top:1px solid; border-right:1px solid;
+  transform:rotate(45deg);
+}
+.contact-strip a:is(:hover,:focus-visible),.contact-dock a:is(:hover,:focus-visible),
+.end-phone:is(:hover,:focus-visible) span,.end-form:is(:hover,:focus-visible) span {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.32em;
+}
+.contact-strip a:focus-visible,.contact-dock a:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
+.contact-dock { display:none; }
+.contact-end { min-width:0; scroll-margin-block:58px 72px; }
+.contact-end h2 { font:450 clamp(25px,2.2vw,39px)/1.4 var(--jp-serif); letter-spacing:.04em; }
+.contact-end p { margin:12px 0 21px; max-width:35em; font:400 13px/1.9 var(--sans); }
+.contact-methods { border-block:1px solid currentColor; }
+.contact-methods a { display:flex; justify-content:space-between; align-items:center; gap:12px; color:inherit; }
+.end-phone { padding:16px 0; flex-wrap:wrap; }
+.end-phone small { font:450 12px/1.4 var(--sans); }
+.end-phone span { font:420 clamp(24px,2.4vw,42px)/1.1 var(--sans-latin); letter-spacing:-.045em; white-space:nowrap; }
+.end-form { min-height:56px; border-top:1px solid currentColor; font:480 14px/1.45 var(--sans); }
+.end-form .contact-arrow { margin-right:4px; }
+@media(min-width:761px) {
+  html:has(.contact-strip) { scroll-padding-block-start:45px; }
+}
+@media(max-width:760px) {
+  .contact-strip { display:none; }
+  html:has(.contact-dock) { scroll-padding-block-end:calc(60px + env(safe-area-inset-bottom)); }
+  body:has(.contact-dock) { padding-bottom:calc(55px + env(safe-area-inset-bottom)); }
+  .contact-dock {
+    position:fixed; z-index:30; inset:auto 0 0;
+    display:grid; grid-template-columns:1fr 1fr;
+    color:var(--desk-ink); background:var(--desk-paper);
+    border-top:1px solid var(--desk-rule);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .contact-dock a { min-height:54px; gap:3px; }
+  .contact-dock a:first-child { flex-direction:column; }
+  .contact-dock small { font-size:10px; line-height:1.1; letter-spacing:.07em; }
+  .contact-dock b { font-size:15px; }
+  .contact-dock a.dock-form { gap:8px; color:var(--desk-white); background:var(--desk-inverse); font-size:12px; }
+  .contact-dock .contact-arrow { width:11px; }
+  .contact-end h2 { font-size:clamp(23px,5.5vw,33px); }
+  .contact-end p { font-size:12px; margin:10px 0 16px; }
+  .end-phone span { font-size:clamp(24px,6.3vw,32px); }
+  .end-form { min-height:52px; font-size:13px; }
+}
+.portrait-edition .access-layout .contact-end h2 {
+  font-size:clamp(25px,2.65vw,44px);
+  line-height:1.45;
+}
+.reception-page main > .contact-end {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  grid-template-areas:"heading methods" "note methods";
+  align-content:center;
+  column-gap:clamp(35px,9vw,145px);
+  padding-block:clamp(51px,7.9vw,120px);
+  padding-inline:max(var(--desk-margin),calc((100% - var(--desk-width)) / 2));
+  background:var(--desk-paper);
+  color:var(--desk-ink);
+}
+.reception-page main > .contact-end h2 { grid-area:heading; align-self:end; }
+.reception-page main > .contact-end p { grid-area:note; margin-bottom:0; color:var(--desk-note); }
+.reception-page main > .contact-end .contact-methods { grid-area:methods; align-self:center; border-color:var(--desk-rule); }
+.reception-page main > .contact-end .end-form { border-color:var(--desk-rule); }
+@media(max-width:760px) {
+  .reception-page main > .contact-end {
+    display:block;
+    padding-inline:clamp(18px,4.6vw,33px);
+  }
+  .reception-page main > .contact-end .contact-methods { margin-top:22px; }
+}

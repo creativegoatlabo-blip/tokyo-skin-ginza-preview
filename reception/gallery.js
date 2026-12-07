@@ -1,8 +1,5 @@
 const gallery = document.querySelector("[data-gallery]");
 const stage = gallery.querySelector("[data-gallery-stage]");
-const detail = gallery.querySelector("[data-gallery-detail]");
-const detailLabel = gallery.querySelector("[data-gallery-detail-label]");
-const detailHit = gallery.querySelector("[data-gallery-detail-hit]");
 const caption = gallery.querySelector("[data-gallery-label]");
 const count = gallery.querySelector("[data-gallery-current]");
 const controls = gallery.querySelector("[data-gallery-controls]");
@@ -70,11 +67,6 @@ async function selectPhoto(delta) {
     currentFade.onfinish = () => previousImage.remove();
   }
 
-  const next = rooms[stepFrom(index, 1)];
-  detail.dataset.view = next.file;
-  detail.src = roomImage(next);
-  detailLabel.textContent = next.label;
-  detailHit.setAttribute("aria-label", `次の写真を見る ${next.label}`);
   currentImage = image;
   selected = index;
   count.textContent = String(index + 1);
@@ -85,7 +77,6 @@ for (const control of controls.querySelectorAll("[data-gallery-step]")) {
   control.addEventListener("click", () => selectPhoto(Number(control.dataset.galleryStep)));
 }
 
-detailHit.addEventListener("click", () => selectPhoto(1));
 
 gallery.addEventListener("keydown", event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -117,5 +108,3 @@ reducedMotion.addEventListener?.("change", event => {
 });
 
 controls.hidden = false;
-detailHit.hidden = false;
-detailLabel.parentElement.hidden = false;

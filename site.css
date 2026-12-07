@@ -1,5 +1,6 @@
 /* Shared type, keyboard navigation and native dialogs for both design proposals. */
-@import url("tokens.css?v=5");
+@import url("tokens.css?v=6");
+@import url("contact.css?v=6");
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); overflow-x: clip; }
