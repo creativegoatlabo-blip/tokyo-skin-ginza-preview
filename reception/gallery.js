@@ -138,10 +138,21 @@ for (const button of controls.querySelectorAll("[data-gallery-step]")) {
   });
 }
 
-controls.addEventListener("pointerleave", event => {
+function leavePreviewArea(event) {
   if (event.pointerType !== "mouse") return;
+  if (controls.contains(event.relatedTarget) || preview.contains(event.relatedTarget)) return;
   pointerStep = undefined;
   showAdjacent(keyboardStep);
+}
+
+controls.addEventListener("pointerleave", leavePreviewArea);
+preview.addEventListener("pointerleave", leavePreviewArea);
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !previewStep) return;
+  pointerStep = undefined;
+  keyboardStep = undefined;
+  showAdjacent();
 });
 
 controls.addEventListener("focusout", event => {

@@ -257,7 +257,15 @@
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
   transition: opacity 200ms var(--ease), transform 220ms var(--ease);
+}
+
+.space-preview[data-open]::after {
+  content: "";
+  position: absolute;
+  inset: 100% -1px auto;
+  height: 14px;
 }
 
 .space-preview-image {

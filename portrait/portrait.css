@@ -264,7 +264,7 @@
   .team-reference { margin-top: 16px; }
   .team-reference a { font-size: 11px; }
   .interior { grid-template-columns: minmax(0,1fr); }
-  .interior-photo { min-height: 0; aspect-ratio: 1.9; }
+  .interior-photo { width: 100%; min-height: 0; aspect-ratio: 1.9; }
   .interior-copy { padding: 30px var(--gutter) 34px; }
   .inside-title { font-size: 53px; margin: 8px 0 14px; }
   .interior-copy > p { font-size: 13px; }
