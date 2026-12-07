@@ -1,0 +1,32 @@
+/* Proposal cover and two linked, unframed captures of the working designs. */
+.proposal { --page-width: 1550px; --margin: clamp(22px,5.5vw,95px); }
+.proposal-head,.proposal main,.proposal footer { width: min(calc(100% - 2 * var(--margin)),var(--page-width)); margin-inline: auto; }
+.proposal-head { display: flex; gap: 16px; align-items: center; border-bottom: 1px solid var(--warm-rule); height: clamp(70px,6.4vw,104px); }
+.proposal-head img { width: clamp(169px,16vw,240px); height: auto; }
+.proposal-head span { border-left: 1px solid var(--warm-rule); padding-left: 15px; font: 500 13px var(--jp-serif); letter-spacing: .15em; }
+.proposal-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: clamp(35px,4.4vw,82px) 0 clamp(26px,2.9vw,52px); }
+.proposal-title > div p { font: 500 12px/1.8 var(--sans); letter-spacing: .14em; color: var(--muted); }
+.proposal-title h1 { margin: 6px 0 0; font: 450 clamp(37px,4.2vw,74px)/1.4 var(--jp-serif); letter-spacing: -.04em; }
+.proposal-help { color: var(--muted); font-size: 13px; line-height: 1.9; letter-spacing: .04em; }
+.editions-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(20px,2.7vw,55px); }
+.option { display: block; }
+.option figure { margin: 0; position: relative; aspect-ratio: 1140/915; overflow: hidden; border: 1px solid var(--warm-rule); background: var(--white); }
+.option figure img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.option:hover figure img { transform: scale(1.014); }
+.option-info { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: clamp(9px,1.1vw,22px); align-items: start; padding: clamp(17px,1.65vw,28px) 0 24px; }
+.option-info > span { margin-top: .38em; font: 600 12px var(--sans); color: var(--plum); border-top: 1px solid; padding-top: .25em; }
+.option h2 { font: 500 clamp(21px,1.76vw,35px)/1.4 var(--jp-serif); }
+.option p { margin-top: 7px; font-size: 13px; color: var(--muted); line-height: 1.75; }
+.option-info i { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--warm-rule); border-radius: 50%; font: 16px/1 var(--sans); transition: color .18s, background .18s; }
+.option:hover .option-info i { background: var(--ink); color: var(--paper); }
+.proposal footer { margin-top: clamp(21px,3vw,56px); padding: 20px 0 28px; border-top: 1px solid var(--warm-rule); font-size: 11px; color: var(--muted); }
+.proposal footer span { padding-left: 8px; }
+@media(max-width: 695px) {
+  .proposal-title { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .proposal-help br { display: none; }
+  .proposal-help { font-size: 12px; }
+  .editions-list { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .option-info { gap: 9px; }
+  .option-info i { width: 29px; height: 29px; }
+  .option-info p { margin-top: 4px; font-size: 12px; }
+}

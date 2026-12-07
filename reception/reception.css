@@ -1,0 +1,704 @@
+/* Hallmark · editorial · architectural portfolio · cool paper and mineral ink */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+.reception-page {
+  --space-paper: #f7f8f5;
+  --space-panel: #e8edea;
+  --space-ink: #202d31;
+  --space-muted: #46585b;
+  --space-accent: #305b53;
+  --space-line: #b9c4be;
+  --space-button-hover: #264a43;
+  --space-on-ink: #f6faf7;
+  --space-image-back: #d9dfd9;
+  --space-wash: #202d31ad;
+  --space-motion: cubic-bezier(.22, .61, .36, 1);
+  --space-gutter: clamp(24px, 5.2vw, 84px);
+  --space-width: 1320px;
+  --paper: var(--space-paper);
+  --ink: var(--space-ink);
+  --muted: var(--space-muted);
+  --warm-rule: var(--space-line);
+  --overlay: var(--space-wash);
+  --focus: var(--space-accent);
+  --space-serif: var(--jp-serif);
+  --space-sans: var(--sans);
+  background: var(--space-paper);
+  color: var(--space-ink);
+  font-family: var(--space-sans);
+}
+
+.reception-page .modal {
+  --dialog-accent: var(--space-accent);
+}
+
+.space-frame {
+  width: min(calc(100% - 2 * var(--space-gutter)), var(--space-width));
+  margin-inline: auto;
+}
+
+.clinic-header {
+  border-bottom: 1px solid var(--space-line);
+}
+
+.clinic-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: clamp(20px, 3.4vw, 52px);
+  align-items: center;
+  min-height: 78px;
+}
+
+.clinic-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 13px;
+  width: fit-content;
+  min-height: 44px;
+  align-content: center;
+  flex-wrap: wrap;
+  font: 650 clamp(.99rem, 1.5vw, 1.4rem)/1.4 var(--space-serif);
+  letter-spacing: -.035em;
+}
+
+.clinic-name small {
+  color: var(--space-accent);
+  font: 650 .75rem/1.2 var(--space-sans);
+  letter-spacing: .06em;
+}
+
+.clinic-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 42px);
+}
+
+.clinic-nav a, .section-link, .preview-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.clinic-nav a:hover, .section-link:hover, .preview-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.visit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 42px;
+  padding-inline: 15px;
+  background: var(--space-ink);
+  color: var(--space-on-ink);
+  white-space: nowrap;
+  font-size: .8125rem;
+  font-weight: 650;
+  transition: background-color 200ms var(--space-motion);
+}
+
+.visit-button:hover {
+  background: var(--space-button-hover);
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.space-opening {
+  padding-top: clamp(28px, 2.45vw, 42px);
+}
+
+.opening-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .36fr);
+  align-items: end;
+  gap: clamp(34px, 8vw, 124px);
+  margin-bottom: clamp(26px, 2.75vw, 42px);
+}
+
+.opening-line h1 {
+  font: 560 clamp(2.65rem, 5.8vw, 4.75rem)/1.17 var(--space-serif);
+  letter-spacing: -.077em;
+  text-wrap: pretty;
+}
+
+.opening-guide {
+  padding-bottom: 2px;
+}
+
+.opening-guide > p {
+  color: var(--space-muted);
+  font-size: clamp(.82rem, 1.22vw, .95rem);
+  line-height: 1.86;
+  letter-spacing: .015em;
+}
+
+.opening-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.opening-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 44px;
+  border-block: 1px solid var(--space-line);
+  color: var(--space-accent);
+  white-space: nowrap;
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.opening-links a:hover {
+  border-color: var(--space-accent);
+}
+
+.opening-links span, .space-controls span, .space-previews button > span > span:last-child {
+  transition: transform 180ms var(--space-motion);
+}
+
+.opening-links a:hover span {
+  transform: translateY(3px);
+}
+
+.space-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .21fr);
+  column-gap: clamp(19px, 2.35vw, 38px);
+}
+
+.space-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.space-image {
+  touch-action: pan-y pinch-zoom;
+  height: clamp(330px, 31vw, 475px);
+  overflow: hidden;
+  background: var(--space-image-back);
+}
+
+.space-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.space-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--space-line);
+  font-size: .79rem;
+  font-weight: 650;
+}
+
+.space-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.space-index {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .07em;
+  padding-right: 12px;
+  border-right: 1px solid var(--space-line);
+  white-space: nowrap;
+}
+
+.space-total {
+  color: var(--space-muted);
+  font-weight: 400;
+}
+
+.space-controls, .space-previews {
+  display: flex;
+  gap: 6px;
+}
+
+.space-gallery [hidden] {
+  display: none;
+}
+
+.space-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--space-accent);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.space-controls button:hover {
+  background: var(--space-panel);
+}
+
+.space-controls button:first-child:hover span {
+  transform: translateX(-3px);
+}
+
+.space-controls button:last-child:hover span {
+  transform: translateX(3px);
+}
+
+.space-previews {
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+  gap: clamp(14px, 1.7vw, 25px);
+  padding-bottom: 52px;
+}
+
+.space-previews button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--space-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.space-previews img {
+  display: block;
+  aspect-ratio: 1.55;
+  width: 100%;
+  height: auto;
+  background: var(--space-image-back);
+  object-fit: cover;
+}
+
+.space-previews button > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 34px;
+  border-bottom: 1px solid var(--space-line);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.space-previews button:hover > span {
+  color: var(--space-accent);
+  border-color: var(--space-accent);
+}
+
+.space-previews button:hover > span > span:last-child {
+  transform: translate(2px, -2px);
+}
+
+.physician-section {
+  margin-block: clamp(44px, 4.4vw, 68px) clamp(54px, 8vw, 112px);
+  scroll-margin-top: 30px;
+}
+
+.section-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: clamp(12px, 2vw, 22px);
+}
+
+.section-line h2, .care-intro h2 {
+  font: 570 clamp(1.75rem, 3.7vw, 3.2rem)/1.25 var(--space-serif);
+  letter-spacing: -.045em;
+}
+
+.section-link {
+  gap: 7px;
+  color: var(--space-accent);
+}
+
+.physician-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(15px, 2.2vw, 32px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.physician-list a {
+  display: flex;
+  gap: clamp(10px, 1.2vw, 18px);
+  align-items: center;
+  min-height: 120px;
+  height: 100%;
+  padding-block: 15px;
+  border-block: 1px solid var(--space-line);
+}
+
+.physician-list a:hover {
+  border-color: var(--space-accent);
+}
+
+.physician-list img {
+  width: clamp(55px, 6.4vw, 83px);
+  height: auto;
+  aspect-ratio: .83;
+  flex: 0 0 auto;
+  object-fit: cover;
+  object-position: center 20%;
+  background: var(--space-panel);
+  filter: saturate(.88);
+}
+
+.physician-caption {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.physician-field {
+  color: var(--space-muted);
+  font-size: clamp(.68rem, .92vw, .79rem);
+  white-space: nowrap;
+}
+
+.physician-caption strong {
+  font: 650 clamp(1.05rem, 1.9vw, 1.5rem)/1.38 var(--space-serif);
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+.physician-more {
+  color: var(--space-accent);
+  font-size: .7125rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.physician-list a:hover .physician-more {
+  text-decoration: underline;
+  text-underline-offset: .32em;
+}
+
+.clinic-care {
+  background: var(--space-panel);
+  scroll-margin-top: 18px;
+}
+
+.care-set {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: 24px clamp(30px, 7vw, 96px);
+  padding-block: clamp(34px, 5vw, 72px);
+}
+
+.care-intro p {
+  margin-top: 12px;
+  color: var(--space-muted);
+  font-size: .9rem;
+}
+
+.care-rails {
+  border-top: 1px solid var(--space-line);
+}
+
+.care-rails a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 80px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--space-line);
+  color: var(--space-accent);
+}
+
+.care-rails a:hover {
+  border-color: var(--space-accent);
+}
+
+.care-rails small, .care-rails strong {
+  display: block;
+  white-space: nowrap;
+}
+
+.care-rails small {
+  font-size: .74rem;
+  font-weight: 650;
+}
+
+.care-rails strong {
+  color: var(--space-ink);
+  font-size: clamp(.97rem, 1.7vw, 1.25rem);
+  font-weight: 650;
+}
+
+.clinic-colophon, .preview-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 22px;
+  padding-block: 16px;
+}
+
+.clinic-colophon strong {
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.clinic-colophon address {
+  color: var(--space-muted);
+  font-size: .79rem;
+  font-style: normal;
+}
+
+.preview-links {
+  justify-content: flex-start;
+  border-top: 1px solid var(--space-line);
+  padding-block: 1px;
+}
+
+.preview-links a {
+  color: var(--space-muted);
+  font-size: .74rem;
+}
+
+@media (max-width: 1050px) {
+  .opening-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 230px);
+    gap: clamp(20px, 4vw, 45px);
+  }
+
+  .physician-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .physician-list li:nth-child(n + 3) a {
+    border-top: 0;
+  }
+
+  .physician-list img {
+    width: 74px;
+  }
+}
+
+@media (max-width: 760px) {
+  .reception-page {
+    --space-gutter: clamp(17px, 5vw, 30px);
+  }
+
+  .clinic-bar {
+    min-height: 65px;
+    gap: clamp(7px, 2.5vw, 14px);
+  }
+
+  .clinic-name {
+    flex-direction: column;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 1px;
+    white-space: nowrap;
+  }
+
+  .clinic-name small {
+    font-size: .66rem;
+  }
+
+  .clinic-nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--space-line);
+  }
+
+  .mobile-menu span, .mobile-menu span::after {
+    display: block;
+    width: 17px;
+    height: 1px;
+    background: var(--space-accent);
+  }
+
+  .mobile-menu span {
+    position: relative;
+    transform: translateY(-3px);
+  }
+
+  .mobile-menu span::after {
+    position: absolute;
+    top: 6px;
+    content: "";
+  }
+
+  .mobile-menu:hover {
+    border-color: var(--space-accent);
+  }
+
+  .visit-button {
+    min-height: 44px;
+    padding-inline: clamp(8px, 2vw, 13px);
+    gap: 5px;
+    font-size: .74rem;
+  }
+
+  .opening-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+  }
+
+  .opening-line h1 {
+    font-size: clamp(1.75rem, 8.25vw, 3.95rem);
+    letter-spacing: -.065em;
+  }
+
+  .opening-guide > p {
+    font-size: .85rem;
+    line-height: 1.72;
+  }
+
+  .opening-guide > p br {
+    display: none;
+  }
+
+  .opening-links {
+    max-width: 380px;
+  }
+
+  .space-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .space-image {
+    width: 100%;
+    height: auto;
+    max-height: 392px;
+    aspect-ratio: 1.38;
+  }
+
+  .space-gallery .space-previews {
+    display: none;
+  }
+
+  .section-line {
+    align-items: center;
+  }
+
+  .section-line h2 {
+    font-size: clamp(1.45rem, 5.8vw, 2.6rem);
+  }
+
+  .section-link {
+    font-size: .76rem;
+  }
+
+  .physician-list a {
+    min-height: 96px;
+    padding-block: 12px;
+  }
+
+  .physician-list img {
+    width: clamp(51px, 13vw, 75px);
+  }
+
+  .care-set {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .physician-list {
+    gap: 0 12px;
+  }
+
+  .physician-list a {
+    gap: 8px;
+  }
+
+  .physician-caption strong {
+    font-size: clamp(.91rem, 4.2vw, 1.05rem);
+  }
+
+  .physician-field {
+    font-size: .66rem;
+  }
+
+  .physician-more {
+    font-size: .64rem;
+  }
+
+  .clinic-colophon {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reception-page *, .reception-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .clinic-name {
+    font-size: .87rem;
+  }
+
+  .physician-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .physician-list li:not(:first-child) a {
+    border-top: 0;
+  }
+
+  .physician-list img {
+    width: 55px;
+  }
+}
+
+/* The supplied clinic emblem stays separate from the location in the masthead. */
+.clinic-name { flex-flow: row nowrap; align-items: center; gap: 11px; }
+.clinic-name img { width: 35px; height: auto; flex: none; }
+.clinic-word { display: flex; flex-flow: row nowrap; align-items: baseline; gap: 12px; }
+.opening-line h1 span { display: inline-block; white-space: nowrap; }
+@media (min-width: 1051px) {
+  .opening-line { padding-top: 10px; }
+  .opening-line h1 { font-size: clamp(56px,5.45vw,90px); letter-spacing: -.055em; }
+}
+@media (max-width: 760px) {
+  .clinic-name { gap: 7px; }
+  .clinic-name img { width: 27px; }
+  .clinic-word { flex-direction: column; justify-content: center; gap: 1px; }
+  .opening-line h1 { font-size: clamp(36px,10vw,57px); line-height: 1.2; }
+  .opening-line h1 span { display: block; }
+}
+@media (max-width: 375px) {
+  .clinic-name { gap: 5px; }
+  .clinic-name img { width: 21px; }
+  .clinic-word { font-size: 13px; }
+}

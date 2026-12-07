@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Ginza Mincho";
+  src: url("assets/serif-jp.woff2?v=2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --jp-serif: "Ginza Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  --latin: "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --paper: #faf7f1;
+  --white: #fffefa;
+  --ink: #28221e;
+  --muted: #60574f;
+  --plum: #532b3a;
+  --plum-dark: #41232e;
+  --cream: #fff7eb;
+  --rose: #e2cbcd;
+  --warm-rule: #d8cdc0;
+  --rose-rule: #795c65;
+  --focus: #a44b26;
+  --overlay: rgb(32 26 24 / 48%);
+  --ease: cubic-bezier(.2,.75,.2,1);
+}
