@@ -153,3 +153,74 @@ function drawLoadRule() {
 }
 
 drawLoadRule();
+
+// Decode moving images only when they can be seen or the visitor asks to play.
+function enableEditorialFilm(frame) {
+  const video = frame.querySelector("video");
+  const source = video?.querySelector("source[data-src]");
+  const button = frame.querySelector("[data-film-toggle]");
+  const label = button?.querySelector("[data-film-state]");
+  if (!source || !label) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const dialog = frame.closest("dialog");
+  let inView = false;
+  let userChoice = null;
+  let blocked = false;
+
+  function showState() {
+    const playing = !video.paused && !video.ended;
+    const action = playing ? "一時停止" : "再生";
+    label.textContent = action;
+    button.setAttribute("aria-label", (video.getAttribute("aria-label") || "映像") + "を" + action);
+    frame.dataset.playing = String(playing);
+  }
+
+  function start() {
+    if (!source.hasAttribute("src")) {
+      source.src = source.dataset.src;
+      video.load();
+    }
+    video.muted = true;
+    video.play().catch(error => {
+      if (error.name !== "AbortError") blocked = true;
+      showState();
+    });
+  }
+
+  function update() {
+    const automatic = !frame.hasAttribute("data-manual-film") && !reduceMotion.matches && !navigator.connection?.saveData;
+    const visible = inView && !document.hidden && (!dialog || dialog.open);
+    if (!visible || userChoice === false || (userChoice === null && !automatic)) video.pause();
+    else if (!blocked && video.paused) start();
+  }
+
+  button.hidden = false;
+  showState();
+  for (const event of ["play", "pause", "ended", "error"]) video.addEventListener(event, showState);
+  button.addEventListener("click", () => {
+    userChoice = video.paused;
+    blocked = false;
+    if (userChoice) start();
+    else video.pause();
+  });
+  if (frame.hasAttribute("data-manual-film")) {
+    frame.addEventListener("click", event => {
+      if (event.target.closest("picture, video")) button.click();
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= .32;
+      update();
+    }, { threshold: [0, .32] });
+    observer.observe(video);
+  }
+  reduceMotion.addEventListener("change", () => { userChoice = null; update(); });
+  document.addEventListener("visibilitychange", update);
+  dialog?.addEventListener("close", () => { video.pause(); userChoice = null; });
+  window.addEventListener("pagehide", () => video.pause());
+  window.addEventListener("pageshow", update);
+}
+
+document.querySelectorAll(".editorial-film").forEach(enableEditorialFilm);

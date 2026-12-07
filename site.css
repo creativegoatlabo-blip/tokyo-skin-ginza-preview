@@ -1,6 +1,6 @@
 /* Shared type, keyboard navigation and native dialogs for both design proposals. */
-@import url("tokens.css?v=6");
-@import url("contact.css?v=6");
+@import url("tokens.css?v=7");
+@import url("contact.css?v=7");
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); overflow-x: clip; }
@@ -12,6 +12,7 @@ button { font: inherit; color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
+[data-manual-film]:has([data-film-toggle]:not([hidden])) :is(picture, video) { cursor: pointer; }
 [data-load-rule] { position: relative; }
 .loading-rule { display: none; }
 @media (prefers-reduced-motion: no-preference) {
