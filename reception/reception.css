@@ -1,713 +1,795 @@
-/* Hallmark · editorial · full-bleed photograph · charcoal, silver and stone */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+/* Hallmark · editorial · architectural monograph · warm charcoal, limestone and paper. */
 .reception-page {
-  --space-paper: #f8f7f5;
-  --space-panel: #eeedeb;
-  --space-ink: #202123;
-  --space-muted: #545456;
-  --space-line: #c3c0bb;
-  --space-porcelain: #faf9f7;
-  --space-light: #eeeae5;
-  --space-glass: #faf9f774;
-  --space-hover: #14161844;
-  --space-shadow: #171719b8;
-  --space-edge: #101012;
-  --space-clear: #10101200;
-  --space-wash: #1b1c20a3;
-  --space-print: #f0efec;
-  --space-print-edge: #dfddd8;
-  --space-print-shadow: #1717191c;
-  --space-opening-ease: cubic-bezier(.21, .78, .18, 1);
-  --space-gutter: clamp(22px, 4vw, 74px);
-  --space-width: 1440px;
-  --paper: var(--space-paper);
-  --ink: var(--space-ink);
-  --muted: var(--space-muted);
-  --warm-rule: var(--space-line);
-  --overlay: var(--space-wash);
-  --focus: var(--space-ink);
-  background: var(--paper);
-  color: var(--ink);
+  --folio-ink: #27231f;
+  --folio-night: #2b2723;
+  --folio-night-deep: #211e1b;
+  --folio-paper: #f3eee6;
+  --folio-white: #f8f4ed;
+  --folio-ash: #cec1ae;
+  --folio-note: #5c534b;
+  --folio-rule: #bdb1a2;
+  --folio-rule-dark: #756a5d;
+  --folio-room: #5c574d;
+  --folio-detail-shade: #201d18d0;
+  --folio-detail-clear: #201d1800;
+  --folio-portrait: #eae7e1;
+  --folio-overlay: #1e1a16ac;
+  --folio-raised: #3d362e;
+  --folio-gap: clamp(29px, 4.6vw, 82px);
+  --folio-width: 1512px;
+  --folio-ease: cubic-bezier(.2,.65,.23,1);
+  --paper: var(--folio-paper);
+  --white: var(--folio-white);
+  --ink: var(--folio-ink);
+  --muted: var(--folio-note);
+  --warm-rule: var(--folio-rule);
+  --focus: var(--folio-note);
+  --overlay: var(--folio-overlay);
+  background: var(--folio-paper);
+  color: var(--folio-ink);
   font-family: var(--sans);
 }
 
 .reception-page .modal {
-  --dialog-accent: var(--space-ink);
+  --dialog-accent: var(--folio-ink);
 }
 
-.space-frame {
-  width: min(calc(100% - 2 * var(--space-gutter)), var(--space-width));
+.folio-width {
+  width: min(calc(100% - 2 * var(--folio-gap)), var(--folio-width));
   margin-inline: auto;
 }
 
-.clinic-header {
-  position: absolute;
-  z-index: 3;
-  inset: 0 0 auto;
-  color: var(--space-porcelain);
-  --focus: var(--space-porcelain);
+.ink-panel {
+  background: var(--folio-night);
+  color: var(--folio-white);
+  --focus: var(--folio-ash);
 }
 
 .clinic-bar {
+  position: relative;
+  min-height: 76px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: clamp(17px, 3.4vw, 52px);
   align-items: center;
-  gap: clamp(20px, 4vw, 64px);
-  min-height: 82px;
-  border-bottom: 1px solid var(--space-glass);
+  border-bottom: 1px solid var(--folio-rule-dark);
 }
 
-.clinic-name {
+.masthead {
   display: inline-flex;
   align-items: baseline;
-  gap: 13px;
-  width: fit-content;
+  justify-self: start;
+  gap: 11px;
   padding-block: 12px;
-  font-size: clamp(1rem, 1.43vw, 1.35rem);
-  font-weight: 400;
-  line-height: 1.42;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
   letter-spacing: .045em;
   white-space: nowrap;
-  text-shadow: 0 1px 8px var(--space-shadow);
 }
 
-.clinic-name small {
-  font-size: .7em;
+.masthead span {
+  color: var(--folio-ash);
+  font-size: .78em;
   font-weight: 400;
-  letter-spacing: .12em;
 }
 
-.clinic-nav {
+.masthead-links {
   display: flex;
-  gap: clamp(18px, 2.8vw, 46px);
+  gap: clamp(20px, 2.6vw, 38px);
 }
 
-.clinic-nav a,
-.visit-button,
-.doctor-link,
-.section-link,
+.masthead-links a,
+.booking-link,
+.rule-link,
 .preview-links a {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 11px;
   min-height: 44px;
-  font-size: .825rem;
-  font-weight: 600;
-  letter-spacing: .045em;
   white-space: nowrap;
+  font-size: .79rem;
+  letter-spacing: .03em;
 }
 
-.clinic-nav a,
-.visit-button {
-  text-shadow: 0 1px 8px var(--space-shadow);
-}
-
-.clinic-nav a:hover,
-.section-link:hover,
+.masthead-links a:hover,
+.rule-link:hover,
 .preview-links a:hover {
   text-decoration: underline;
-  text-underline-offset: .35em;
+  text-underline-offset: .38em;
 }
 
-.visit-button {
-  border-block: 1px solid var(--space-glass);
-  min-height: 39px;
-  padding-inline: 8px;
+.booking-link {
+  justify-content: space-between;
+  padding-inline: 16px;
+  min-width: 110px;
+  color: var(--folio-ink);
+  background: var(--folio-paper);
+  border: 1px solid var(--folio-paper);
 }
 
-.visit-button:hover,
-.doctor-link:hover {
-  border-color: var(--space-porcelain);
-  background: var(--space-hover);
+.booking-link:hover {
+  color: var(--folio-white);
+  background: transparent;
 }
 
-.mobile-menu {
+.menu-link {
   display: none;
-}
-
-.space-opening {
-  position: relative;
-  height: clamp(560px, 79svh, 940px);
-  isolation: isolate;
-  color: var(--space-porcelain);
-  background: var(--space-edge);
-  --focus: var(--space-porcelain);
-}
-
-.space-figure,
-.space-aperture,
-.space-image,
-.space-image img {
-  width: 100%;
-  height: 100%;
-}
-
-.space-aperture {
-  overflow: hidden;
-}
-
-.space-image {
-  position: relative;
-  overflow: hidden;
-  touch-action: pan-y pinch-zoom;
-}
-
-.space-image img {
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  object-position: var(--photo-position, 50% 58%);
-}
-
-.space-image img[data-view="entry"] { --photo-position: 50% 59%; }
-.space-image img[data-view="reception"] { --photo-position: 50% 55%; }
-.space-image img[data-view="waiting"] { --photo-position: 50% 54%; }
-.space-image img[data-view="corridor"] { --photo-position: 53% 51%; }
-.space-image img[data-view="washroom"] { --photo-position: 50% 53%; }
-
-.space-figure::before,
-.space-figure::after {
-  position: absolute;
-  z-index: 1;
-  inset-inline: 0;
-  content: "";
-  pointer-events: none;
-}
-
-.space-figure::before {
-  top: 0;
-  height: 140px;
-  background: linear-gradient(180deg, var(--space-shadow), var(--space-clear));
-}
-
-.space-figure::after {
-  bottom: 0;
-  height: clamp(170px, 32vw, 380px);
-  background: linear-gradient(0deg, var(--space-shadow), var(--space-clear));
 }
 
 .cover {
-  position: absolute;
-  z-index: 2;
-  inset: auto 0 clamp(24px, 4.4vw, 68px);
+  padding-block: clamp(26px, 4.7vw, 73px) clamp(46px, 5.7vw, 83px);
+}
+
+.cover-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(0, .47fr) minmax(0, 1fr);
+  gap: clamp(28px, 5.05vw, 80px);
   align-items: end;
-  gap: 20px;
-  pointer-events: none;
+}
+
+.cover-typeset {
+  align-self: end;
+  padding-bottom: clamp(65px, 8vw, 130px);
+}
+
+.cover-address {
+  margin-bottom: clamp(9px, 1.5vw, 22px);
+  color: var(--folio-ash);
+  font: 400 clamp(.73rem, 1.05vw, .91rem)/1.5 var(--sans);
+  letter-spacing: .09em;
+  white-space: nowrap;
 }
 
 .cover h1 {
-  padding-bottom: clamp(50px, 4.05vw, 64px);
-  font: 400 clamp(7.5rem, 19vw, 19rem)/.72 var(--display-latin, var(--latin));
-  letter-spacing: -.047em;
-  text-shadow: 0 2px 26px var(--space-shadow);
+  padding-bottom: clamp(17px, 1.65vw, 27px);
+  font: 400 clamp(3rem, 6.4vw, 7.1rem)/1.11 var(--jp-serif);
+  letter-spacing: -.08em;
+  white-space: nowrap;
 }
 
-.cover-title {
+.cover-physician {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 286px;
+  padding-block: 12px 10px;
+  border-top: 1px solid var(--folio-rule-dark);
+  line-height: 1.2;
+}
+
+.cover-physician small,
+.cover-physician strong {
   display: block;
 }
 
-.cover-rail {
-  position: relative;
-  align-self: end;
-  min-width: 230px;
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  align-items: center;
-  gap: 15px;
-  border-block: 1px solid var(--space-glass);
+.cover-physician small {
+  margin-bottom: 4px;
+  color: var(--folio-ash);
+  font-size: .72rem;
 }
 
-.space-status {
-  display: grid;
-  gap: 1px;
-  padding-block: 7px;
-  font-size: .75rem;
-  line-height: 1.4;
+.cover-physician strong {
+  font: 400 clamp(1.36rem, 2.2vw, 2.1rem)/1.25 var(--jp-serif);
+  letter-spacing: .015em;
   white-space: nowrap;
-  text-shadow: 0 1px 7px var(--space-shadow);
 }
 
-.space-index {
-  color: var(--space-light);
-  letter-spacing: .095em;
-  font-variant-numeric: tabular-nums;
-  font-size: .68rem;
+.cover-physician > span:last-child {
+  transition: transform 220ms var(--folio-ease);
 }
 
-.space-preview {
-  position: absolute;
-  inset: auto 0 calc(100% + 12px) auto;
-  width: clamp(155px, 18vw, 200px);
-  padding: 7px 7px 0;
-  border: 1px solid var(--space-print-edge);
-  background: var(--space-paper);
-  color: var(--space-ink);
-  box-shadow: 0 10px 28px var(--space-shadow);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(5px);
-  transition: opacity 160ms var(--ease), transform 190ms var(--ease), visibility 190ms step-end;
-  pointer-events: none;
+.cover-physician:hover > span:last-child {
+  transform: translateY(4px);
 }
 
-.space-preview[data-open] {
-  visibility: visible;
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  transition: opacity 200ms var(--ease), transform 220ms var(--ease);
+.gallery-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .182fr);
+  gap: clamp(5px, .8vw, 12px);
+  height: clamp(328px, 39.7vw, 646px);
 }
 
-.space-preview[data-open]::after {
-  content: "";
-  position: absolute;
-  inset: 100% -1px auto;
-  height: 14px;
-}
-
-.space-preview-image {
-  width: 100%;
-  aspect-ratio: 1.88;
+.gallery-image,
+.gallery-detail {
+  height: 100%;
+  position: relative;
   overflow: hidden;
-  background: var(--space-print);
+  isolation: isolate;
+  background: var(--folio-room);
 }
 
-.space-preview-image img {
+.gallery-image {
+  touch-action: pan-y pinch-zoom;
+}
+
+.gallery-image img,
+.gallery-detail img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.space-preview-label {
+.gallery-image img[data-view="reception"] { object-position: 53% 56%; }
+.gallery-image img[data-view="corridor"] { object-position: 50% 55%; }
+.gallery-image img[data-view="entry"] { object-position: 55% 58%; }
+.gallery-image img[data-view="waiting"] { object-position: 54% 57%; }
+.gallery-image img[data-view="washroom"] { object-position: 54% 57%; }
+.gallery-detail img { object-position: 62% 50%; }
+.gallery-detail img[data-view="entry"] { object-position: 77% 55%; }
+.gallery-detail img[data-view="reception"] { object-position: 74% 55%; }
+
+.gallery-detail-hit {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.gallery-detail-hit:focus-visible {
+  outline-offset: -4px;
+}
+
+.gallery-detail-caption {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 6px;
-  align-items: center;
-  min-height: 29px;
-  font-size: .685rem;
-  text-align: left;
-  white-space: nowrap;
+  gap: 3px;
+  padding: 28px 9px 9px;
+  color: var(--folio-white);
+  background: linear-gradient(0deg, var(--folio-detail-shade), var(--folio-detail-clear));
+  line-height: 1.35;
+  font-size: .7rem;
 }
 
-.space-preview-label span {
-  padding-right: 6px;
-  border-right: 1px solid var(--space-line);
-  color: var(--space-muted);
-  font-size: .625rem;
-}
-
-.space-preview-label strong {
-  font-weight: 600;
-}
-
-.space-controls {
-  display: flex;
-  pointer-events: auto;
-}
-
-.space-controls[hidden] {
+.gallery-detail-caption[hidden] {
   display: none;
 }
 
-.space-controls button {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 0;
-  border-left: 1px solid var(--space-glass);
-  padding: 0;
-  background: transparent;
-  color: var(--space-porcelain);
-  font-size: 1.125rem;
+.gallery-detail-caption span {
+  color: var(--folio-ash);
+  font-size: .61rem;
 }
 
-.space-controls button:hover {
-  background: var(--space-hover);
+.gallery-detail-caption strong {
+  font-weight: 500;
 }
 
-.space-controls button span,
-.doctor-link span {
-  transition: transform 180ms var(--ease);
-}
-
-.space-controls button:first-child:hover span { transform: translateX(-3px); }
-.space-controls button:last-child:hover span { transform: translateX(3px); }
-.doctor-link:hover span { transform: translateY(3px); }
-
-.doctor-link {
-  position: absolute;
-  z-index: 2;
-  left: max(var(--space-gutter), calc((100% - var(--space-width)) / 2));
-  bottom: clamp(24px, 4.4vw, 68px);
-  gap: 26px;
-  min-width: 135px;
-  border-block: 1px solid var(--space-glass);
-  padding-inline: 2px 8px;
-  text-shadow: 0 1px 7px var(--space-shadow);
-}
-
-.physician-section {
-  padding-block: clamp(32px, 5vw, 78px) clamp(44px, 5.8vw, 84px);
-  scroll-margin-top: 12px;
-}
-
-.section-line {
+.gallery-index {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  margin-bottom: clamp(14px, 2.55vw, 36px);
+  min-height: 51px;
+  border-bottom: 1px solid var(--folio-rule-dark);
 }
 
-.section-line h2,
-.care-intro h2 {
-  font: 440 clamp(1.45rem, 3.15vw, 3.25rem)/1.27 var(--sans);
-  letter-spacing: -.045em;
+.gallery-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--folio-white);
+  font-size: .75rem;
+  letter-spacing: .035em;
 }
 
-.section-link {
-  color: var(--space-muted);
+.gallery-count {
+  color: var(--folio-ash);
+  font-family: var(--sans-latin);
+  font-size: .72rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.physician-list {
+.gallery-controls {
+  display: flex;
+}
+
+.gallery-controls[hidden] {
+  display: none;
+}
+
+.gallery-controls button {
+  width: 44px;
+  height: 44px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 245px));
-  justify-content: space-between;
-  gap: 12px clamp(20px, 3vw, 46px);
+  place-items: center;
   padding: 0;
-  margin-block: 0;
+  border: 0;
+  border-left: 1px solid var(--folio-rule-dark);
+  background: transparent;
+  color: var(--folio-white);
+  font-size: 1.025rem;
+}
+
+.gallery-controls button:hover,
+.gallery-controls button:active {
+  background: var(--folio-raised);
+}
+
+.gallery-controls button > span {
+  transition: transform 170ms var(--folio-ease);
+}
+
+.gallery-controls button:first-child:hover > span { transform: translateX(-3px); }
+.gallery-controls button:last-child:hover > span { transform: translateX(3px); }
+
+.physicians {
+  padding-block: clamp(36px, 5.6vw, 88px) clamp(49px, 6.4vw, 104px);
+}
+
+.physicians-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1fr);
+  grid-template-areas: "title title" "picture intro" "picture team";
+  column-gap: clamp(34px, 8.4vw, 120px);
+  row-gap: clamp(20px, 3vw, 43px);
+  align-items: end;
+}
+
+.physicians-title {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+.physicians-title h2 {
+  color: var(--folio-note);
+  font-size: .91rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+.rule-link {
+  color: var(--folio-note);
+}
+
+.lead-image {
+  grid-area: picture;
+  align-self: start;
+  position: relative;
+  aspect-ratio: 1 / 1.13;
+  overflow: hidden;
+  background: var(--folio-portrait);
+}
+
+.lead-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.lead-caption {
+  grid-area: intro;
+  align-self: center;
+  padding-block: 9px;
+}
+
+.lead-profile {
+  display: flex;
+  width: fit-content;
+  align-items: flex-end;
+  gap: clamp(10px, 2vw, 30px);
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+.lead-profile:hover {
+  border-color: var(--folio-ink);
+}
+
+.lead-profile small,
+.lead-profile strong {
+  display: block;
+}
+
+.lead-profile small {
+  color: var(--folio-note);
+  margin-bottom: 5px;
+  font-size: .87rem;
+}
+
+.lead-profile strong {
+  font: 420 clamp(2.4rem, 6.35vw, 6rem)/1.18 var(--jp-serif);
+  letter-spacing: -.08em;
+  white-space: nowrap;
+}
+
+.profile-mark {
+  align-self: flex-end;
+  margin-bottom: .45em;
+  font-size: 1.25rem;
+}
+
+.lead-caption p {
+  color: var(--folio-note);
+  margin-block: 3px;
+  font-size: clamp(.75rem, 1.18vw, .93rem);
+  line-height: 1.6;
+}
+
+.narrow-break {
+  display: none;
+}
+
+.physicians-team {
+  grid-area: team;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(13px, 2.8vw, 44px);
+  padding: 0;
+  margin: 0;
   list-style: none;
 }
 
-.physician-list a {
-  display: block;
+.physicians-team a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 4px;
+  align-items: baseline;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--folio-rule);
 }
 
-.physician-image {
-  display: block;
-  aspect-ratio: 1 / 1.04;
-  padding: clamp(5px, .65vw, 9px);
-  border: 1px solid var(--space-print-edge);
-  background: var(--space-print);
-  transition: border-color 180ms var(--ease), box-shadow 230ms var(--ease);
+.physicians-team a:hover {
+  border-color: var(--folio-ink);
 }
 
-.physician-image img {
+.physicians-team picture {
+  display: block;
+  grid-column: 1 / -1;
+  min-width: 0;
+  height: clamp(105px, 13.15vw, 220px);
+  margin-bottom: 5px;
+  overflow: hidden;
+  background: var(--folio-portrait);
+}
+
+.physicians-team img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: saturate(.7);
+  object-position: center;
+  filter: saturate(.76);
+  transition: scale 280ms var(--folio-ease);
 }
 
-.physician-list a:hover .physician-image {
-  border-color: var(--space-muted);
-  box-shadow: 0 8px 23px var(--space-print-shadow);
+.physicians-team a:hover img {
+  scale: 1.025;
 }
 
-.physician-caption {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 18px;
-  align-items: center;
-  gap: 2px 8px;
-  padding-block: clamp(9px, 1.15vw, 18px);
-  border-bottom: 1px solid var(--space-line);
+.physicians-team small {
+  grid-column: 1 / -1;
+  color: var(--folio-note);
+  font-size: clamp(.64rem, .97vw, .8rem);
+  line-height: 1.5;
+}
+
+.physicians-team strong {
+  font: 470 clamp(.94rem, 1.55vw, 1.47rem)/1.4 var(--jp-serif);
   white-space: nowrap;
 }
 
-.physician-field {
-  grid-column: 1;
-  color: var(--space-muted);
-  font-size: clamp(.7rem, .9vw, .82rem);
-}
-
-.physician-caption strong {
-  grid-column: 1;
-  font: 480 clamp(1rem, 1.75vw, 1.48rem)/1.45 var(--jp-serif);
-  letter-spacing: .015em;
-}
-
-.physician-more {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  justify-self: end;
-  font-size: .98rem;
-  font-weight: 400;
-  transition: transform 180ms var(--ease);
-}
-
-.physician-list a:hover .physician-more {
-  transform: rotate(90deg);
+.physician-mark {
+  color: var(--folio-note);
+  font-size: .76rem;
 }
 
 .clinic-care {
-  background: var(--space-panel);
-  scroll-margin-top: 12px;
+  background: var(--folio-night-deep);
 }
 
-.care-set {
+.care-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  align-items: start;
-  gap: 24px clamp(30px, 7vw, 96px);
-  padding-block: clamp(36px, 7vw, 100px);
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+  column-gap: 34px;
+  padding-block: clamp(40px, 6.6vw, 100px);
 }
 
-.care-intro p {
-  margin-top: 12px;
-  color: var(--space-muted);
-  font-size: .89rem;
-  line-height: 1.85;
+.care-layout h2 {
+  font: 420 clamp(1.6rem, 3.8vw, 3.65rem)/1.35 var(--jp-serif);
+  letter-spacing: -.02em;
 }
 
-.care-rails {
-  border-top: 1px solid var(--space-line);
+.care-choices {
+  border-top: 1px solid var(--folio-rule-dark);
 }
 
-.care-rails a {
+.care-choices a {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  min-height: 82px;
-  padding-block: 12px;
-  border-bottom: 1px solid var(--space-line);
+  align-items: center;
+  gap: 13px;
+  min-height: 76px;
+  border-bottom: 1px solid var(--folio-rule-dark);
+  padding-block: 10px;
 }
 
-.care-rails a:hover {
-  border-color: var(--space-ink);
+.care-choices a:hover {
+  border-color: var(--folio-ash);
 }
 
-.care-rails small,
-.care-rails strong {
+.care-choices small,
+.care-choices strong {
   display: block;
+}
+
+.care-choices small {
+  margin-bottom: 4px;
+  color: var(--folio-ash);
+  font-size: .73rem;
+}
+
+.care-choices strong {
+  font: 470 clamp(.99rem, 1.6vw, 1.3rem)/1.45 var(--jp-serif);
   white-space: nowrap;
-  line-height: 1.55;
 }
 
-.care-rails small {
-  color: var(--space-muted);
-  font-size: .744rem;
-}
-
-.care-rails strong {
-  font-size: clamp(.995rem, 1.7vw, 1.3rem);
-  font-weight: 600;
-}
-
-.clinic-colophon,
+.footer-main,
 .preview-links {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 22px;
+  gap: 9px 20px;
   padding-block: 16px;
 }
 
-.clinic-colophon strong {
-  font-size: .887rem;
-  font-weight: 650;
+.footer-main {
+  flex-wrap: wrap;
 }
 
-.clinic-colophon address {
+.footer-main strong {
+  font-size: .83rem;
+  font-weight: 600;
+}
+
+.footer-main address {
   margin-top: 5px;
-  color: var(--space-muted);
-  font-size: .79rem;
+  color: var(--folio-note);
+  font-size: .76rem;
   font-style: normal;
   line-height: 1.55;
 }
 
 .preview-links {
   justify-content: flex-start;
-  border-top: 1px solid var(--space-line);
-  padding-block: 1px;
+  padding-block: 0;
+  border-top: 1px solid var(--folio-rule);
 }
 
 .preview-links a {
-  color: var(--space-muted);
-  font-size: .73rem;
+  color: var(--folio-note);
+  font-size: .7rem;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 800px) {
   .reception-page {
-    --space-gutter: clamp(16px, 4.6vw, 30px);
+    --folio-gap: clamp(17px, 4.6vw, 33px);
   }
 
+  .cover-grid {
+    grid-template-columns: minmax(0, .54fr) minmax(0, 1fr);
+    gap: 27px;
+  }
+
+  .cover h1 {
+    font-size: clamp(2.9rem, 6.7vw, 3.9rem);
+  }
+
+  .gallery-spread {
+    height: clamp(310px, 44vw, 390px);
+  }
+}
+
+@media (max-width: 640px) {
   .clinic-bar {
-    min-height: 68px;
-    gap: clamp(6px, 2.4vw, 14px);
+    min-height: 65px;
+    gap: 6px;
   }
 
-  .clinic-name {
+  .masthead {
     display: grid;
-    gap: 1px;
-    padding-block: 8px;
-    font-size: clamp(.87rem, 3.65vw, 1.05rem);
-    letter-spacing: .005em;
+    gap: 2px;
+    font-size: clamp(.76rem, 3.55vw, .98rem);
+    letter-spacing: .025em;
   }
 
-  .clinic-name small {
-    font-size: .69em;
-  }
-
-  .clinic-nav {
+  .masthead-links {
     display: none;
   }
 
-  .clinic-bar .visit-button {
-    min-height: 44px;
-    border: 0;
-    padding-inline: 8px;
-    gap: 5px;
-    font-size: .77rem;
-    color: var(--space-ink);
-    text-shadow: none;
-    background: linear-gradient(var(--space-porcelain), var(--space-porcelain)) center / 100% 32px no-repeat;
+  .booking-link {
+    padding-inline: 7px;
+    gap: 3px;
+    min-width: 0;
+    font-size: .73rem;
   }
 
-  .mobile-menu {
+  .menu-link {
     display: grid;
-    width: 42px;
+    width: 44px;
     height: 44px;
     place-items: center;
-    border-block: 1px solid var(--space-glass);
+    border-bottom: 1px solid var(--folio-rule-dark);
   }
 
-  .mobile-menu span,
-  .mobile-menu span::after {
+  .menu-link span,
+  .menu-link span::after {
     display: block;
     width: 16px;
     height: 1px;
-    background-color: var(--space-porcelain);
+    background: var(--folio-white);
   }
 
-  .mobile-menu span {
+  .menu-link span {
     position: relative;
     transform: translateY(-3px);
   }
 
-  .mobile-menu span::after {
+  .menu-link span::after {
     position: absolute;
     top: 6px;
     content: "";
   }
 
-  .space-opening {
-    height: clamp(470px, 76svh, 680px);
-  }
-
-  .space-image img[data-view="entry"],
-  .space-image img:not([data-view]) { --photo-position: 90% 52%; }
-  .space-image img[data-view="reception"] { --photo-position: 53% 48%; }
-  .space-image img[data-view="waiting"] { --photo-position: 49% 55%; }
-  .space-image img[data-view="corridor"] { --photo-position: 48% 50%; }
-  .space-image img[data-view="washroom"] { --photo-position: 49% 50%; }
-
-  .space-figure::before {
-    height: 116px;
-  }
-
-  .space-figure::after {
-    height: 52%;
-  }
-
   .cover {
+    padding-block: 20px 35px;
+  }
+
+  .cover-grid {
     display: block;
-    bottom: 19px;
+  }
+
+  .cover-typeset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    grid-template-areas: "address clinician" "title clinician";
+    align-items: end;
+    gap: 7px 10px;
+    padding-bottom: 18px;
+  }
+
+  .cover-address {
+    grid-area: address;
+    margin-bottom: 0;
+    font-size: .68rem;
   }
 
   .cover h1 {
+    grid-area: title;
     padding-bottom: 0;
-    margin-bottom: clamp(15px, 5vw, 35px);
-    font-size: clamp(7.4rem, 31.5vw, 12.65rem);
+    font-size: clamp(2.65rem, 11vw, 4.4rem);
+    letter-spacing: -.07em;
   }
 
-  .cover-rail {
-    width: 100%;
+  .cover-physician {
+    grid-area: clinician;
+    gap: 9px;
     min-width: 0;
-    grid-template-columns: minmax(102px, 1fr) auto auto;
+    margin-bottom: 2px;
+    padding-block: 7px 4px;
+  }
+
+  .cover-physician small {
+    font-size: .65rem;
+  }
+
+  .cover-physician strong {
+    font-size: clamp(1rem, 3.9vw, 1.5rem);
+  }
+
+  .gallery-spread {
+    height: auto;
+    aspect-ratio: .86;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .21fr);
+  }
+
+  .gallery-image img[data-view="reception"] { object-position: 55% 55%; }
+  .gallery-image img[data-view="entry"] { object-position: 69% 50%; }
+  .gallery-image img[data-view="waiting"] { object-position: 47% 55%; }
+
+  .gallery-detail-caption {
+    padding-inline: 2px;
+    text-align: center;
+  }
+
+  .gallery-detail-caption strong {
+    display: none;
+  }
+
+  .physicians-grid {
+    grid-template-columns: minmax(0, .89fr) minmax(0, 1fr);
+    column-gap: clamp(13px, 5vw, 29px);
+    row-gap: 18px;
+    grid-template-areas: "title title" "picture intro" "team team";
+  }
+
+  .physicians-title h2 {
+    font-size: .87rem;
+  }
+
+  .physicians-title .rule-link {
+    font-size: .71rem;
+  }
+
+  .lead-image {
+    aspect-ratio: 1 / 1.35;
+  }
+
+  .lead-profile {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
     gap: 8px;
   }
 
-  .space-preview {
-    bottom: calc(100% + clamp(120px, 29vw, 204px));
+  .lead-profile small {
+    font-size: .73rem;
   }
 
-  .space-status {
-    grid-column: 2;
-    padding-block: 4px;
-    font-size: .68rem;
-    text-align: right;
+  .lead-profile strong {
+    font-size: clamp(1.39rem, 5.6vw, 2.5rem);
   }
 
-  .space-index {
-    font-size: .62rem;
+  .profile-mark {
+    font-size: .88rem;
+    margin-bottom: .12em;
   }
 
-  .space-controls {
-    grid-column: 3;
+  .narrow-break {
+    display: block;
   }
 
-  .space-controls button {
-    width: 40px;
-    height: 44px;
+  .physicians-team {
+    gap: clamp(8px, 3.1vw, 21px);
   }
 
-  .doctor-link {
-    bottom: 20px;
-    min-width: 0;
-    padding: 0 4px 0 0;
-    border-block: 0;
-    gap: 8px;
-    font-size: .76rem;
-    letter-spacing: 0;
+  .physicians-team picture {
+    height: auto;
+    aspect-ratio: 1 / 1.1;
   }
 
-  .physician-list {
-    grid-template-columns: repeat(2, minmax(0, 245px));
-    gap: clamp(21px, 5vw, 34px) clamp(13px, 5vw, 32px);
+  .physicians-team small {
+    font-size: clamp(.57rem, 2.47vw, .74rem);
+    white-space: nowrap;
   }
 
-  .section-line {
-    align-items: center;
+  .physicians-team strong {
+    font-size: clamp(.86rem, 3.65vw, 1.34rem);
   }
 
-  .section-link {
-    font-size: .75rem;
-    letter-spacing: 0;
-    gap: 5px;
+  .physician-mark {
+    display: none;
   }
 
-  .care-set {
+  .care-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .clinic-colophon {
-    flex-wrap: wrap;
+    gap: 20px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .space-aperture {
-    animation: ginza-aperture 1220ms var(--space-opening-ease) both;
+  .gallery-image {
+    animation: open-spread 1040ms var(--folio-ease) both;
   }
 
-  .cover-title {
-    overflow: hidden;
-    padding: .17em .15em .06em 0;
-    margin: -.17em -.15em -.06em 0;
+  .gallery-detail {
+    animation: open-spread 1010ms 110ms var(--folio-ease) both;
   }
 
-  .cover-title > span {
-    display: block;
-    animation: ginza-type 960ms 210ms var(--space-opening-ease) both;
-  }
-
-  .space-status {
-    animation: ginza-sign 730ms 470ms var(--ease) both;
+  .cover-typeset h1 {
+    animation: read-plate 820ms 90ms var(--folio-ease) both;
   }
 
   .reception-page [data-reveal-state="waiting"] {
@@ -715,130 +797,53 @@
   }
 
   .reception-page [data-reveal-state="shown"] {
-    animation: ginza-text-in 620ms var(--space-opening-ease) both;
+    animation: read-plate 620ms var(--folio-ease) both;
   }
 
-  .physician-list li:nth-child(even) {
-    --print-delay: 65ms;
-  }
-
-  .reception-page .physician-image[data-reveal-state="shown"] {
-    animation: ginza-print-in 720ms var(--print-delay, 0ms) var(--space-opening-ease) both;
-  }
-
-  .reception-page .physician-caption[data-reveal-state="shown"] {
-    animation-delay: calc(95ms + var(--print-delay, 0ms));
-  }
-
-  .physician-list a:focus-visible [data-reveal],
-  .care-rails:focus-within {
-    opacity: 1 !important;
-    animation: none !important;
-  }
-
-  .physician-list a:active .physician-image img {
-    transform: scale(.965);
-  }
-
-  .physician-image img {
-    transition: transform 320ms var(--ease);
-  }
-
-  .space-controls button:active span {
-    transform: scale(.83);
+  .reception-page .lead-image[data-reveal-state="shown"] {
+    animation: open-spread 720ms var(--folio-ease) both;
   }
 
   @media (hover: hover) {
-    .space-image img {
-      transition: scale 780ms var(--space-opening-ease);
+    .gallery-image img,
+    .gallery-detail img {
+      transition: scale 650ms var(--folio-ease);
     }
 
-    .space-image:hover img {
+    .gallery-image:hover img {
       scale: 1.02;
     }
 
-    .physician-list a:hover .physician-image img {
-      transform: scale(.975);
-    }
-
-    .physician-list a:active .physician-image img {
-      transform: scale(.953);
+    .gallery-detail:hover img {
+      scale: 1.045;
     }
   }
-
-  @supports (animation-timeline: scroll()) {
-    .space-image {
-      animation: ginza-room-depth linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 77vh;
-    }
-
-    .physician-image[data-reveal-state="visible"] {
-      animation: ginza-print-depth linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 100%;
-    }
-  }
-}
-
-.space-controls button:active,
-.visit-button:active,
-.mobile-menu:active,
-.doctor-link:active {
-  background-color: var(--space-hover);
-  border-color: var(--space-porcelain);
-}
-
-.physician-list a:active .physician-image {
-  border-color: var(--space-ink);
-  box-shadow: 0 2px 10px var(--space-print-shadow);
-}
-
-@keyframes ginza-aperture {
-  from { clip-path: inset(23% 2.8% 27%); }
-  to { clip-path: inset(0); }
-}
-
-@keyframes ginza-type {
-  from { transform: translateY(132%); }
-  to { transform: translateY(0); }
-}
-
-@keyframes ginza-sign {
-  from { opacity: .62; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes ginza-room-depth {
-  from { transform: translateY(0) scale(1); }
-  to { transform: translateY(2.8vh) scale(1.105); }
-}
-
-@keyframes ginza-text-in {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes ginza-print-in {
-  from { opacity: 0; clip-path: inset(13% 0 13%); transform: translateY(19px); }
-  to { opacity: 1; clip-path: inset(-12px -25px -26px); transform: translateY(0); }
-}
-
-@keyframes ginza-print-depth {
-  from { opacity: .77; transform: translateY(8px) scale(.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reception-page *, .reception-page *::before, .reception-page *::after {
+  .reception-page *,
+  .reception-page *::before,
+  .reception-page *::after {
     animation: none !important;
     transition: none !important;
   }
 
-  .reception-page .physician-more,
-  .reception-page .doctor-link span,
-  .reception-page .space-controls button span,
-  .reception-page .space-preview {
+  .physicians-team a:hover img {
+    scale: none;
+  }
+
+  .cover-physician:hover > span:last-child,
+  .gallery-controls button:hover > span {
     transform: none;
   }
+}
+
+@keyframes open-spread {
+  from { opacity: .53; clip-path: inset(9% 0 7% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes read-plate {
+  from { opacity: .12; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }

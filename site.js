@@ -13,8 +13,12 @@ if (supportsDialog) {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const current = trigger.closest("dialog");
-      if (current) current.close("replace");
-      else dialogTrigger = trigger;
+      if (current) {
+        current.close("replace");
+      } else {
+        dialogTrigger = trigger;
+        trigger.focus({ preventScroll: true });
+      }
       dialog.returnValue = "";
       dialog.showModal();
     });
@@ -26,7 +30,12 @@ if (supportsDialog) {
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
     dialog.addEventListener("close", () => {
-      if (!dialog.returnValue) dialogTrigger?.focus({preventScroll:true});
+      if (dialog.open || dialog.returnValue || document.querySelector("dialog[open]")) return;
+      const focus = document.activeElement;
+      // Native close usually restores focus before this queued event is delivered.
+      if (!focus || focus === document.body || dialog.contains(focus)) {
+        dialogTrigger?.focus({ preventScroll: true });
+      }
     });
   }
 }
